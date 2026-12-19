@@ -247,7 +247,7 @@
             <div class="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
                 <div class="min-w-0 flex-1 text-left">
                     <div class="flex items-center gap-1.5">
-                        <h1 id="tree-title" class="title-gradient font-display text-[24px] sm:text-3xl font-extrabold leading-tight">Cây thông<br>Hơi Rét one party 2</h1>
+                        <h1 id="tree-title" class="title-gradient font-display text-[24px] sm:text-3xl font-extrabold leading-tight">Cây thông<br>Hơi Rét One Party 2</h1>
                         <button id="btn-edit-title" onclick="openEditTitleModal()" title="Chỉnh sửa tên cây thông"
                             class="hidden p-1.5 rounded-full opacity-85 hover:opacity-100 glass-btn transition active:scale-90 shrink-0" style="color: var(--title)">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
@@ -884,7 +884,7 @@
         let useFirebase = false;
         let myId = null, canWrite = true, canEditTitle = true, editingId = null, myNotes = [], writeChain = Promise.resolve();
         let ornaments = [];
-        let treeTitle = 'Cây thông Hơi Rét one party 2';
+        let treeTitle = 'Cây thông Hơi Rét One Party 2';
         let currentMode = 'dark';
         let currentTheme = 'aurora';
         let selectedOrnamentType = 'red-bauble';
@@ -1230,8 +1230,8 @@
         /* --- RENDER CÂY & ĐỒ TRANG TRÍ --- */
         function renderTreeTitle() {
             const el = document.getElementById('tree-title');
-            if (treeTitle.trim() === 'Cây thông Hơi Rét one party 2') {
-                el.innerHTML = 'Cây thông<br>Hơi Rét one party 2';
+            if (treeTitle.trim() === 'Cây thông Hơi Rét One Party 2') {
+                el.innerHTML = 'Cây thông<br>Hơi Rét One Party 2';
             } else {
                 el.textContent = treeTitle;
             }
