@@ -32,7 +32,93 @@
     </script>
 
     <style>
-        /* ... existing code ... */
+        /* ===== MÀU GIAO DIỆN (tối / sáng) ===== */
+        :root {
+            --text-main: #fff0d9; --text-muted: #dcbf9f;
+            --glass-bg: #3b1c24; --glass-border: #e3b26a;
+            --input-bg: #2a1219; --input-border: #a86f45;
+            --title: #ffd27a; --danger: #ff9a9a;
+            --card-sub-bg: rgba(255, 224, 170, 0.07); --hover-bg: rgba(255, 210, 122, 0.14);
+            --snow-color: rgba(255, 255, 255, 0.92);
+            --sky1: #18265a; --sky2: #3b4f94; --wall: #6a2128; --wall2: #531a20;
+            --curtain: #c63a30; --curtain2: #8f241f; --floor: #7a4a2c;
+            --hill1: #cfd4f2; --hill2: #e8ebff; --pine: #1f4a56; --star-op: 1;
+        }
+        html[data-theme="forest"] { --sky1: #4a6c93; --sky2: #d9b8c4; --wall: #2f5a52; --wall2: #244741; --curtain: #b54a3a; --curtain2: #85332b; --floor: #6b4a34; }
+        html[data-theme="fireplace"] { --sky1: #2c1636; --sky2: #8a3a46; --wall: #7a2a1c; --wall2: #5e1f14; --curtain: #a8281f; --curtain2: #76190f; --floor: #6a3a22; }
+        html[data-theme="golden"] { --sky1: #08302e; --sky2: #1f7064; --wall: #14463f; --wall2: #0e3631; --curtain: #8e2433; --curtain2: #641722; --floor: #5d4328; }
+        html[data-theme="candy"] { --sky1: #3f2a7a; --sky2: #c46aa6; --wall: #8a3566; --wall2: #6a264e; --curtain: #e45c82; --curtain2: #b53d62; --floor: #7a4a46; }
+
+        html[data-mode="light"] {
+            --text-main: #4a2a1a; --text-muted: #7c5640;
+            --glass-bg: #fff4de; --glass-border: #d08a45;
+            --input-bg: #fffaf0; --input-border: #d9a46a;
+            --title: #b8341f; --danger: #b3261e;
+            --card-sub-bg: rgba(160, 90, 40, 0.07); --hover-bg: rgba(184, 52, 31, 0.1);
+            --sky1: #86b9e8; --sky2: #e9f3fb; --hill1: #f3f6ff; --hill2: #ffffff; --pine: #4d8566; --star-op: 0.12;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+            background: var(--wall);
+            transition: color 0.35s ease;
+        }
+        .font-display { font-family: 'Baloo 2', 'Nunito', sans-serif; }
+
+        /* ===== Thẻ giấy (modal, popover, toast) ===== */
+        .glass-card {
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22), 0 22px 50px rgba(0, 0, 0, 0.45);
+            color: var(--text-main);
+        }
+        .glass-btn:hover { background: var(--hover-bg); }
+        .theme-input { background: var(--input-bg); border: 2px solid var(--input-border); color: var(--text-main); }
+        .theme-input::placeholder { color: var(--text-muted); opacity: 0.7; }
+        .title-gradient { color: var(--title); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55); }
+        html[data-mode="light"] .title-gradient { color: #fff8dc; text-shadow: 0 2px 6px rgba(74, 34, 8, 0.75); }
+        .sub-card { background: var(--card-sub-bg); border: 1.5px solid color-mix(in srgb, var(--glass-border) 40%, transparent); }
+        .t-muted { color: var(--text-muted); }
+        html body .text-amber-400 { color: var(--title) !important; }
+        html body .text-rose-400 { color: var(--danger) !important; }
+        html body .border-white\/10 { border-color: color-mix(in srgb, var(--glass-border) 35%, transparent) !important; }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #ffe08a, #f6ac3c);
+            color: #4a2208;
+            border: 2px solid #8a4a1a;
+            box-shadow: 0 4px 0 #8a4a1a, 0 10px 22px rgba(0, 0, 0, 0.22);
+            transition: transform 0.12s, box-shadow 0.12s, filter 0.15s;
+        }
+        .btn-gold:hover { filter: brightness(1.06); }
+        .btn-gold:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a4a1a; }
+        .btn-gold:disabled { opacity: 0.6; }
+
+        .chip {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            min-width: 40px; height: 40px; padding: 0 12px; border-radius: 999px;
+            background: var(--glass-bg); border: 2px solid var(--glass-border); color: var(--title);
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28); font-weight: 800; font-size: 13px;
+            cursor: pointer; transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+        }
+        .chip:hover { background: color-mix(in srgb, var(--glass-bg) 80%, var(--title)); }
+        .chip:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28); }
+        .badge { background: #d63a2f; color: #fff; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 99px; line-height: 1.4; }
+
+        .opt {
+            width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            text-align: left; padding: 8px 12px; border-radius: 16px;
+            border: 2px solid color-mix(in srgb, var(--glass-border) 45%, transparent);
+            background: var(--card-sub-bg); transition: border-color 0.15s, background 0.15s, transform 0.1s;
+        }
+        .opt:hover { border-color: var(--glass-border); }
+        .opt:active { transform: scale(0.97); }
+        .opt.active { border-color: var(--title); background: color-mix(in srgb, var(--title) 18%, transparent); }
+        .opt.picker { flex-direction: column; justify-content: center; padding: 8px 4px; }
         .opt.theme { justify-content: flex-start; gap: 12px; padding: 10px 12px; }
 
         .tab-btn {
@@ -47,9 +133,137 @@
         }
 
         /* ===== CẢNH PHÒNG TOÀN KHUNG HÌNH ===== */
-        /* ... existing code ... */
+        .room-bg {
+            position: fixed; inset: 0; width: 100vw; height: 100vh;
+            z-index: 0; overflow: hidden; pointer-events: none; background: var(--wall);
+        }
+        .room-bg > svg {
+            position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+        }
+        .grain {
+            position: fixed; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: soft-light; opacity: 0.45;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        }
+        .vignette {
+            position: fixed; inset: 0; z-index: 2; pointer-events: none;
+            background: radial-gradient(ellipse at 50% 48%, transparent 56%, rgba(25, 6, 12, 0.36) 100%);
+        }
+
+        .stage-overlay {
+            position: relative;
+            width: min(100vw, calc(100dvh * 0.75));
+            height: min(100dvh, calc(100vw * 1.3333));
+            pointer-events: none; z-index: 15; user-select: none;
+        }
+        #ornaments-layer { position: absolute; inset: 0; pointer-events: none; }
+
+        /* ===== Hiệu ứng động ===== */
+        .bulb { transform-box: fill-box; transform-origin: center; animation: bulb var(--d, 2.4s) ease-in-out infinite; animation-delay: var(--dl, 0s); }
+        @keyframes bulb { 0%, 100% { opacity: 0.45; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.18); } }
+        .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 0.8s ease-in-out infinite alternate; }
+        @keyframes flick { from { transform: scale(1, 1) skewX(-2deg); } to { transform: scale(0.88, 1.14) skewX(3deg); } }
+        .top-star { transform-box: fill-box; transform-origin: center; animation: starPulse 2.8s ease-in-out infinite; }
+        .star-pulse { animation: glowPulse 2.8s ease-in-out infinite; }
+        @keyframes starPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes glowPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+        .star-halo { transform-box: fill-box; transform-origin: center; animation: haloSpin 18s linear infinite; }
+        @keyframes haloSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        @keyframes sway {
+            0%, 100% { transform: translate(-50%, -18%) rotate(-4.5deg); }
+            50% { transform: translate(-50%, -18%) rotate(4.5deg); }
+        }
+        .ornament-item {
+            position: absolute; width: 7.6%; aspect-ratio: 64 / 76; padding: 0; border: 0; background: none;
+            transform: translate(-50%, -18%); transform-origin: top center;
+            animation: sway var(--sway-duration, 4s) ease-in-out infinite; animation-delay: var(--sway-delay, 0s);
+            cursor: pointer; z-index: 2;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+            filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+        }
+        .ornament-item:hover {
+            z-index: 6; animation-play-state: paused;
+            transform: translate(-50%, -18%) scale(1.32);
+            filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.95));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(20px) scale(0.8); opacity: 0; }
+            20% { opacity: 0.85; } 80% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) scale(1.15); opacity: 0; }
+        }
+        .bokeh-orb { position: absolute; border-radius: 50%; pointer-events: none; animation: floatUp var(--orb-dur, 10s) linear infinite; animation-delay: var(--orb-delay, 0s); }
+        .twinkle-star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--duration, 3s) ease-in-out infinite; animation-delay: var(--delay, 0s); pointer-events: none; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.18; transform: scale(0.75); } 50% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 8px rgba(255, 255, 255, 0.9); } }
+
+        #snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
+
+        .modal-enter { animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes modalFadeIn { from { opacity: 0; transform: scale(0.93) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        @keyframes toastSlideUp { from { opacity: 0; transform: translate(-50%, 18px); } to { opacity: 1; transform: translate(-50%, 0); } }
+        .toast-show { animation: toastSlideUp 0.28s ease forwards; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(128, 128, 128, 0.08); border-radius: 99px; }
+        ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--glass-border) 70%, transparent); border-radius: 99px; }
+
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- CẢNH PHÒNG KHÁCH GIÁNG SINH MỞ RỘNG TOÀN KHUNG HÌNH -->
+    <div class="room-bg" aria-hidden="true">
+        <svg id="scene-static" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet" style="overflow: visible;"></svg>
+        <svg id="scene-lights" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet" style="overflow: visible;"></svg>
+    </div>
+
+    <!-- Hạt sáng & sao lấp lánh nhẹ -->
+    <div id="theme-bg-layer" class="fixed inset-0 pointer-events-none z-[1] overflow-hidden"></div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+
+    <!-- Tuyết rơi -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Lớp đồ trang trí treo đúng lên cây thông ở giữa màn hình -->
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none z-10">
+        <div class="stage-overlay" id="stage">
+            <div id="ornaments-layer"></div>
+        </div>
+    </div>
+
+    <!-- Giao diện nổi phía trên cảnh toàn khung hình -->
+    <div class="relative z-20 min-h-screen flex flex-col justify-between items-center px-3 sm:px-6 pb-6 pointer-events-none">
+
+        <header class="w-full max-w-4xl pt-4 pb-2 pointer-events-auto">
+            <div class="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div class="min-w-0 flex-1 text-left">
+                    <div class="flex items-center gap-1.5">
                         <h1 id="tree-title" class="title-gradient font-display text-[24px] sm:text-3xl font-extrabold leading-tight">Cây thông<br>Hơi Rét One Party 2</h1>
-                        <!-- ... existing code ... -->
+                        <button id="btn-edit-title" onclick="openEditTitleModal()" title="Chỉnh sửa tên cây thông"
+                            class="hidden p-1.5 rounded-full opacity-85 hover:opacity-100 glass-btn transition active:scale-90 shrink-0" style="color: var(--title)">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                        </button>
+                    </div>
+                    <p class="text-xs sm:text-[13px] font-semibold mt-0.5 text-[#fff6e5]" style="text-shadow: 0 1px 6px rgba(0,0,0,0.65);">Treo món đồ trang trí kèm lời chúc của bạn lên cây thông nhé</p>
+                </div>
+
+                <div class="flex items-center flex-wrap gap-2 shrink-0">
+                    <!-- Nhạc hộp -->
+                    <button id="btn-audio" onclick="toggleAudioMenu(event)" title="Chọn nhạc hộp Giáng sinh" class="chip">
+                        <svg id="icon-sound-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+                        <svg id="icon-sound-on" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                    </button>
+                    <!-- Sáng / Tối -->
+                    <button onclick="toggleMode()" title="Chuyển ban ngày / ban đêm" class="chip">
+                        <svg id="icon-sun" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <svg id="icon-moon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                    <!-- Đổi cảnh -->
+                    <button onclick="openModal('modal-themes')" title="Đổi khung cảnh" class="chip">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                    </button>
                     <!-- Hộp thư -->
                     <button onclick="openMessagesModal()" title="Xem tất cả lời chúc" class="chip">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -61,7 +275,25 @@
                         <span id="lucky-count-badge" class="badge">0</span>
                     </button>
                     <!-- Chia sẻ -->
-                    <!-- ... existing code ... -->
+                    <button onclick="copyShareLink()" title="Sao chép liên kết chia sẻ" class="chip">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chọn bài nhạc -->
+            <div id="music-popover" class="hidden fixed left-1/2 -translate-x-1/2 top-24 w-[min(92vw,20rem)] rounded-2xl glass-card p-3 z-50">
+                <div class="flex items-center justify-between gap-2 px-1 pb-2 mb-2 border-b border-white/10">
+                    <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-amber-400">Hộp nhạc pha lê</p>
+                        <p id="current-track-label" class="text-[10px] t-muted mt-0.5 truncate">Đang chọn: We Wish You a Merry Christmas</p>
+                    </div>
+                    <button id="btn-play-pause" onclick="toggleAudioPlayback()" class="btn-gold px-3 py-1.5 rounded-full text-[11px] font-extrabold shrink-0">Phát</button>
+                </div>
+                <div class="space-y-1.5" id="track-list"></div>
+            </div>
+        </header>
+
         <footer class="w-full max-w-4xl pt-2 flex flex-col items-center gap-1.5 pointer-events-none">
             <!-- Đã xoá dòng chữ chú thích dưới chân cây cho thoáng -->
         </footer>
@@ -80,13 +312,160 @@
         </button>
     </div>
 
-    <!-- ... existing code ... -->
-    <div id="modal-themes" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-        <!-- ... existing code ... -->
+    <!-- ============================================================
+         MODAL 1: THÊM ĐỒ TRANG TRÍ & LỜI CHÚC MỚI
+    ============================================================ -->
+    <div id="modal-decorate" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass-card modal-enter w-full max-w-lg rounded-3xl p-5 sm:p-6 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('modal-decorate')" class="absolute top-4 right-4 p-2 rounded-full glass-btn transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <h2 id="decorate-title" class="text-xl font-bold text-amber-400 mb-1">Treo đồ trang trí & lời chúc</h2>
+            <p class="text-xs mb-4" style="color: var(--text-muted)">Chọn một món đồ trang trí thủ công và viết lời chúc Giáng sinh nhé.</p>
+
+            <form id="decorate-form" onsubmit="handleSaveOrnament(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold mb-2">Chọn đồ trang trí (10 mẫu vẽ tay)</label>
+                    <div id="ornament-picker" class="grid grid-cols-5 gap-2"></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-semibold">Chọn chỗ treo trên cây</label>
+                        <button type="button" onclick="resetPickedPosition()" class="text-[11px] font-bold text-amber-400 hover:underline">Treo ngẫu nhiên</button>
+                    </div>
+                    <div id="tree-pos-picker" onclick="handlePickTreePosition(event)"
+                        class="relative w-full max-w-[200px] aspect-[3/4] mx-auto rounded-2xl border-2 border-dashed border-amber-400/50 overflow-hidden cursor-crosshair select-none"
+                        style="background: radial-gradient(circle at 50% 45%, rgba(99,150,82,0.22), rgba(15,23,42,0.55));"
+                        title="Chạm hoặc bấm vào cây để chọn chỗ treo">
+                        <svg viewBox="0 0 600 800" class="w-full h-full pointer-events-none">
+                            <path d="M300 280 L208 380 Q238.7 418 269.3 380 Q300 418 330.7 380 Q361.3 418 392 380 Z" fill="#4a7b41" opacity="0.9"/>
+                            <path d="M300 338 L168 468 Q201 506 234 468 Q267 506 300 468 Q333 506 366 468 Q399 506 432 468 Z" fill="#3e6b37" opacity="0.92"/>
+                            <path d="M300 400 L128 562 Q171 600 214 562 Q257 600 300 562 Q343 600 386 562 Q429 600 472 562 Z" fill="#335c32" opacity="0.94"/>
+                            <path d="M300 472 L86 658 Q128.8 696 171.6 658 Q214.4 696 257.2 658 Q300 696 342.8 658 Q385.6 696 428.4 658 Q471.2 696 514 658 Z" fill="#294a2a" opacity="0.96"/>
+                            <path d="M300 232 L309 253 L332 254 L314 269 L320 291 L300 278 L280 291 L286 269 L268 254 L291 253 Z" fill="#ffd166"/>
+                        </svg>
+                        <div id="picked-pos-pin" class="hidden absolute w-7 h-8 -translate-x-1/2 -translate-y-[18%] pointer-events-none drop-shadow-[0_0_8px_rgba(255,209,102,0.95)]"></div>
+                        <span id="pos-picker-hint" class="absolute bottom-2 inset-x-2 text-center text-[10px] font-semibold text-amber-200 bg-black/50 rounded-full py-0.5 pointer-events-none">Chạm vào tán cây để chọn chỗ</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="sender-name" class="block text-xs font-semibold mb-1.5">Tên của bạn</label>
+                    <input type="text" id="sender-name" required maxlength="32" placeholder="VD: Minh Anh, Gia đình..."
+                        class="theme-input w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70 transition"/>
+                </div>
+
+                <div>
+                    <label for="wish-message" class="block text-xs font-semibold mb-1.5">Lời chúc Giáng sinh</label>
+                    <textarea id="wish-message" required rows="3" maxlength="260" placeholder="Chúc một mùa Giáng sinh an lành, ấm áp và thật nhiều niềm vui!"
+                        class="theme-input w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70 transition resize-none"></textarea>
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closeModal('modal-decorate')"
+                        class="flex-1 py-2.5 rounded-xl text-sm font-semibold glass-card glass-btn transition">Hủy</button>
+                    <button type="submit" id="btn-submit-wish"
+                        class="flex-1 py-2.5 rounded-xl text-sm font-bold text-slate-900 btn-gold hover:brightness-110 active:scale-[0.98] transition shadow-lg">Treo lên cây</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <!-- ============================================================
-         MODAL 7: BỐC SỐ TẶNG QUÀ & KIỂM SOÁT / BẮT CẶP
+         MODAL 2: XEM CHI TIẾT LỜI CHÚC
+    ============================================================ -->
+    <div id="modal-view-wish" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass-card modal-enter w-full max-w-sm rounded-3xl p-6 relative text-center">
+            <button onclick="closeModal('modal-view-wish')" class="absolute top-4 right-4 p-2 rounded-full glass-btn transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div id="view-ornament-icon" class="w-24 h-24 mx-auto mb-2 flex items-center justify-center drop-shadow-xl"></div>
+            <p class="text-[11px] uppercase tracking-widest font-semibold opacity-75">Lời chúc từ</p>
+            <h3 id="view-sender-name" class="text-xl font-bold text-amber-400 mt-0.5 mb-3">Tên người gửi</h3>
+
+            <div class="sub-card rounded-2xl p-4 mb-4">
+                <p id="view-wish-message" class="text-sm leading-relaxed italic whitespace-pre-line"></p>
+            </div>
+
+            <div class="flex items-center justify-between text-xs mb-4 px-1" style="color: var(--text-muted)">
+                <span id="view-wish-date"></span>
+                <div id="own-actions" class="hidden items-center gap-3">
+                    <button onclick="startEditCurrent()" class="text-amber-400 hover:text-amber-300 font-semibold hover:underline transition">Sửa</button>
+                    <button onclick="deleteCurrentOrnament()" class="text-rose-400 hover:text-rose-300 font-semibold hover:underline transition">Gỡ món này</button>
+                </div>
+            </div>
+
+            <button onclick="closeModal('modal-view-wish')"
+                class="w-full py-2.5 rounded-xl text-sm font-bold text-slate-900 btn-gold hover:brightness-110 transition">Đóng thiệp</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 3: CHỈNH SỬA TIÊU ĐỀ CÂY THÔNG
+    ============================================================ -->
+    <div id="modal-edit-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass-card modal-enter w-full max-w-sm rounded-3xl p-6 relative">
+            <button onclick="closeModal('modal-edit-title')" class="absolute top-4 right-4 p-2 rounded-full glass-btn transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <h2 class="text-lg font-bold text-amber-400 mb-1">Đổi tên cây thông</h2>
+            <p class="text-xs mb-4" style="color: var(--text-muted)">Chỉ chủ trang mới đổi được tên; tên mới hiện cho tất cả mọi người.</p>
+
+            <form onsubmit="handleSaveTitle(event)" class="space-y-4">
+                <input type="text" id="input-tree-title" required maxlength="45"
+                    class="theme-input w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70 transition"/>
+                <div class="flex gap-2.5">
+                    <button type="button" onclick="closeModal('modal-edit-title')"
+                        class="flex-1 py-2.5 rounded-xl text-sm font-semibold glass-card glass-btn transition">Hủy</button>
+                    <button type="submit"
+                        class="flex-1 py-2.5 rounded-xl text-sm font-bold text-slate-900 btn-gold hover:brightness-110 transition">Lưu tên</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 4: HỘP THƯ LỜI CHÚC
+    ============================================================ -->
+    <div id="modal-messages" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass-card modal-enter w-full max-w-md max-h-[84vh] flex flex-col rounded-3xl p-6 relative">
+            <button onclick="closeModal('modal-messages')" class="absolute top-4 right-4 p-2 rounded-full glass-btn transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <h2 class="text-xl font-bold text-amber-400 mb-1">Hộp thư Giáng sinh</h2>
+            <p class="text-xs mb-4" style="color: var(--text-muted)">Toàn bộ lời chúc đang được treo trên cây thông.</p>
+
+            <div id="messages-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+
+            <div class="pt-4 mt-3 border-t border-white/10">
+                <span id="total-wishes-label" class="text-xs font-medium" style="color: var(--text-muted)">0 lời chúc</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 5: CHỌN 5 HÌNH NỀN
+    ============================================================ -->
+    <div id="modal-themes" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass-card modal-enter w-full max-w-sm rounded-3xl p-6 relative">
+            <button onclick="closeModal('modal-themes')" class="absolute top-4 right-4 p-2 rounded-full glass-btn transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <h2 class="text-lg font-bold text-amber-400 mb-1">Chọn hình nền</h2>
+            <p class="text-xs mb-4" style="color: var(--text-muted)">5 phong cách mùa đông tuyệt đẹp, kết hợp linh hoạt với chế độ Sáng / Tối.</p>
+
+            <div id="themes-list" class="space-y-2.5"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 6: BỐC SỐ TẶNG QUÀ & KIỂM SOÁT / BẮT CẶP
     ============================================================ -->
     <div id="modal-lucky" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
         <div class="glass-card modal-enter w-full max-w-lg max-h-[88vh] flex flex-col rounded-3xl p-5 sm:p-6 relative">
@@ -124,7 +503,7 @@
                 <p class="text-[11px] text-center" style="color: var(--text-muted)">Mỗi thiết bị nhận 1 số từ 01 đến 99, hệ thống tự động chống trùng.</p>
             </div>
 
-            <div id="panel-lucky-list" class="hidden flex-1 flex flex-col min-h-0">
+            <div id="panel-lucky-list" class="hidden flex-1 flex-col min-h-0">
                 <div class="flex items-center justify-between text-xs mb-2 px-1">
                     <span class="font-bold">Đang chờ bắt cặp: <span id="lucky-waiting-count" class="text-amber-400">0</span> người</span>
                     <button type="button" onclick="handleResetLuckyPool()" class="text-rose-400 hover:underline font-bold">Xoá toàn bộ</button>
@@ -132,7 +511,7 @@
                 <div id="lucky-participants-list" class="flex-1 overflow-y-auto space-y-2 pr-1 max-h-[42vh]"></div>
             </div>
 
-            <div id="panel-lucky-match" class="hidden flex-1 flex flex-col min-h-0 space-y-3">
+            <div id="panel-lucky-match" class="hidden flex-1 flex-col min-h-0 space-y-3">
                 <div class="sub-card rounded-2xl p-4 text-center">
                     <p class="text-[11px] uppercase tracking-widest font-bold mb-2" style="color: var(--text-muted)">Cặp đôi vừa quay</p>
                     <div class="flex items-center justify-center gap-3 my-2">
@@ -164,8 +543,19 @@
         </div>
     </div>
 
-    <!-- ... existing code ... -->
-        /* --- CẤU HÌNH FIREBASE (ĐÃ GẮN MÃ CỦA BẠN) --- */
+    <!-- Toast thông báo nổi -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[65] hidden px-4 py-2.5 rounded-full glass-card text-xs sm:text-sm font-semibold shadow-2xl whitespace-nowrap"></div>
+
+    <!-- ============================================================
+         LOGIC ỨNG DỤNG
+    ============================================================ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /* --- CẤU HÌNH FIREBASE --- */
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyAQmJGkU2ijv79UvbePrqVJruN5N66F84E",
             authDomain: "hoi-ret-on-party.firebaseapp.com",
@@ -175,8 +565,42 @@
             appId: "1:7387333270:web:23bf223de22a8d871ab8b7",
             measurementId: "G-J4ZSSEGR3P"
         };
-        /* ... existing code ... */
-        // Hình học cây thông phóng to rộng hơn để có nhiều diện tích treo đồ
+        const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+
+        /* --- CẤU HÌNH 5 CHỦ ĐỀ HÌNH NỀN --- */
+        const THEMES = [
+            { id: 'aurora', name: 'Đêm tuyết ấm', desc: 'Cửa sổ xanh đêm, rèm đỏ, ánh nến vàng', swatch: 'linear-gradient(135deg,#18265a,#6a2128,#ffcb6b)' },
+            { id: 'forest', name: 'Rạng đông sương mai', desc: 'Bầu trời hồng nhạt, căn phòng xanh lá dịu', swatch: 'linear-gradient(135deg,#4a6c93,#d9b8c4,#2f5a52)' },
+            { id: 'fireplace', name: 'Lò sưởi hoàng hôn', desc: 'Hoàng hôn tím mận, tường đỏ gạch ấm áp', swatch: 'linear-gradient(135deg,#2c1636,#8a3a46,#7a2a1c)' },
+            { id: 'golden', name: 'Đêm xanh ngọc', desc: 'Xanh ngọc sâu thẳm, rèm đỏ rượu vang', swatch: 'linear-gradient(135deg,#08302e,#1f7064,#e0b24a)' },
+            { id: 'candy', name: 'Hồng phấn kẹo ngọt', desc: 'Hoàng hôn tím oải hương và hồng kẹo', swatch: 'linear-gradient(135deg,#3f2a7a,#c46aa6,#f6c4dc)' }
+        ];
+
+        /* --- 10 MẪU ĐỒ TRANG TRÍ SVG VẼ THỦ CÔNG --- */
+        const ORNAMENT_SVGS = {
+            'red-bauble': { label: 'Châu đỏ', svg: `<svg viewBox="0 0 64 76" class="w-full h-full"><defs><radialGradient id="rb1" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#ff8fa3"/><stop offset="35%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/></radialGradient><linearGradient id="capG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b45309"/><stop offset="50%" stop-color="#fde68a"/><stop offset="100%" stop-color="#92400e"/></linearGradient></defs><line x1="32" y1="0" x2="32" y2="16" stroke="#fde68a" stroke-width="2"/><circle cx="32" cy="14" r="3.5" fill="none" stroke="#fde68a" stroke-width="1.8"/><rect x="24" y="17" width="16" height="8" rx="2" fill="url(#capG)"/><circle cx="32" cy="48" r="24" fill="url(#rb1)"/><path d="M12 48 Q32 62 52 48" fill="none" stroke="#fde68a" stroke-width="1.8" stroke-dasharray="3 2" opacity="0.85"/><path d="M15 39 Q32 50 49 39" fill="none" stroke="#fde68a" stroke-width="1.5" opacity="0.7"/><circle cx="32" cy="48" r="4" fill="none" stroke="#fde68a" stroke-width="1.5"/><ellipse cx="22" cy="36" rx="5" ry="9" transform="rotate(-25 22 36)" fill="#ffffff" opacity="0.45"/></svg>` },
+            'ice-bauble': { label: 'Châu băng', svg: `<svg viewBox="0 0 64 76" class="w-full h-full"><defs><radialGradient id="ib1" cx="35%" cy="32%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></radialGradient><linearGradient id="capS" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#64748b"/><stop offset="50%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#475569"/></linearGradient></defs><line x1="32" y1="0" x2="32" y2="16" stroke="#e2e8f0" stroke-width="2"/><rect x="24" y="17" width="16" height="8" rx="2" fill="url(#capS)"/><circle cx="32" cy="48" r="24" fill="url(#ib1)"/><g stroke="#ffffff" stroke-width="1.5" opacity="0.85" transform="translate(32 48)"><line x1="0" y1="-12" x2="0" y2="12"/><line x1="-12" y1="0" x2="12" y2="0"/><line x1="-8" y1="-8" x2="8" y2="8"/><line x1="8" y1="-8" x2="-8" y2="8"/></g><ellipse cx="22" cy="35" rx="4.5" ry="8" transform="rotate(-25 22 35)" fill="#ffffff" opacity="0.6"/></svg>` },
+            'rosegold-bauble': { label: 'Vàng hồng', svg: `<svg viewBox="0 0 64 76" class="w-full h-full"><defs><radialGradient id="rg1" cx="35%" cy="32%" r="65%"><stop offset="0%" stop-color="#fff1f2"/><stop offset="40%" stop-color="#f4a6b8"/><stop offset="100%" stop-color="#9f4d62"/></radialGradient></defs><line x1="32" y1="0" x2="32" y2="16" stroke="#fde68a" stroke-width="2"/><rect x="24" y="17" width="16" height="8" rx="2" fill="#e5b17a"/><circle cx="32" cy="48" r="24" fill="url(#rg1)"/><path d="M32 24 L42 48 L32 72 L22 48 Z" fill="#ffffff" opacity="0.18"/><path d="M8 48 L32 38 L56 48 L32 58 Z" fill="#ffffff" opacity="0.15"/><ellipse cx="22" cy="35" rx="4.5" ry="8.5" transform="rotate(-22 22 35)" fill="#ffffff" opacity="0.5"/></svg>` },
+            'golden-star': { label: 'Sao vàng', svg: `<svg viewBox="0 0 64 76" class="w-full h-full"><defs><linearGradient id="st1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><line x1="32" y1="0" x2="32" y2="18" stroke="#fde68a" stroke-width="2"/><path d="M32 18 L39 36 L58 38 L43 50 L48 68 L32 58 L16 68 L21 50 L6 38 L25 36 Z" fill="url(#st1)" stroke="#fffbeb" stroke-width="1.5" stroke-linejoin="round"/></svg>` },
+            'brass-bell': { label: 'Chuông đồng', svg: `<svg viewBox="0 0 64 76" class="w-full h-full"><line x1="32" y1="0" x2="32" y2="16" stroke="#fde68a" stroke-width="2"/><path d="M18 52 C18 32 22 20 32 20 C42 20 46 32 46 52 L52 60 L12 60 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/><circle cx="32" cy="63" r="5" fill="#d97706" stroke="#fef08a" stroke-width="1.2"/></svg>` },
+            'gift-box': { label: 'Hộp quà', svg: `<svg viewBox="0 0 64 76" class="w-full h-full"><line x1="32" y1="0" x2="32" y2="20" stroke="#fde68a" stroke-width="2"/><rect x="14" y="28" width="36" height="34" rx="4" fill="#be123c"/><rect x="28" y="28" width="8" height="34" fill="#ffd166"/><rect x="12" y="22" width="40" height="8" rx="2" fill="#9f1239"/><rect x="28" y="22" width="8" height="8" fill="#ffd166"/></svg>` },
+            'wreath': { label: 'Nguyệt quế', svg: `<svg viewBox="0 0 64 76" class="w-full h-full"><line x1="32" y1="0" x2="32" y2="16" stroke="#fde68a" stroke-width="2"/><circle cx="32" cy="44" r="20" fill="none" stroke="#15803d" stroke-width="10"/><circle cx="32" cy="44" r="20" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="6 4"/><circle cx="32" cy="24" r="4" fill="#e11d48"/></svg>` },
+            'snowflake': { label: 'Bông tuyết', svg: `<svg viewBox="0 0 64 76" class="w-full h-full"><line x1="32" y1="0" x2="32" y2="18" stroke="#e2e8f0" stroke-width="2"/><g stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" transform="translate(32 44)"><line x1="0" y1="-20" x2="0" y2="20"/><line x1="-20" y1="0" x2="20" y2="0"/><line x1="-14" y1="-14" x2="14" y2="14"/><line x1="14" y1="-14" x2="-14" y2="14"/></g><circle cx="32" cy="44" r="4" fill="#ffffff"/></svg>` },
+            'stocking': { label: 'Tất len', svg: `<svg viewBox="0 0 64 76" class="w-full h-full"><line x1="32" y1="0" x2="32" y2="16" stroke="#fde68a" stroke-width="2"/><path d="M24 22 L42 22 L42 50 C42 62 24 68 18 60 C14 54 20 46 24 46 Z" fill="#dc2626"/><rect x="20" y="16" width="26" height="9" rx="4" fill="#f8fafc"/></svg>` },
+            'lantern': { label: 'Đèn lồng', svg: `<svg viewBox="0 0 64 76" class="w-full h-full"><line x1="32" y1="0" x2="32" y2="16" stroke="#fde68a" stroke-width="2"/><rect x="22" y="18" width="20" height="5" rx="2" fill="#92400e"/><rect x="20" y="23" width="24" height="32" rx="6" fill="#fef08a" stroke="#b45309" stroke-width="2"/><rect x="22" y="55" width="20" height="5" rx="2" fill="#92400e"/></svg>` }
+        };
+        const ORNAMENT_KEYS = Object.keys(ORNAMENT_SVGS);
+
+        function mulberry32(a) {
+            return function () {
+                a |= 0; a = a + 0x6D2B79F5 | 0;
+                let t = Math.imul(a ^ a >>> 15, 1 | a);
+                t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+        }
+
+        // Cây thông phóng to rộng hơn để có nhiều diện tích treo đồ
         const TREE = {
             cx: 300,
             tiers: [
@@ -186,7 +610,50 @@
                 { a: 472, b: 668, hw: 214, n: 5 }
             ]
         };
-        /* ... existing code ... */
+        function treeHW(y) {
+            let m = 0;
+            for (const t of TREE.tiers) {
+                if (y >= t.a) m = Math.max(m, t.hw * Math.min(1, (y - t.a) / (t.b - t.a)));
+            }
+            return m;
+        }
+        function tierPath(t) {
+            const cx = TREE.cx;
+            let d = `M${cx} ${t.a} L${cx - t.hw} ${t.b - 10}`;
+            const w = 2 * t.hw / t.n;
+            for (let i = 0; i < t.n; i++) {
+                const x1 = cx - t.hw + (i + 1) * w;
+                d += ` Q${(x1 - w / 2).toFixed(1)} ${t.b + 28} ${x1.toFixed(1)} ${t.b - 10}`;
+            }
+            return d + ' Z';
+        }
+        const BULB_COLORS = ['#ffe39a', '#fff3c4', '#ffd36b', '#ffb3a0', '#fff3c4', '#a9dcff', '#ffe39a', '#c9f2b0'];
+
+        function buildScene() {
+            const rnd = mulberry32(11);
+            const f1 = (n) => n.toFixed(1);
+            const qp = (p0, c, p1, t) => [
+                (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0],
+                (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1]
+            ];
+            function garland(p0, c, p1, gap) {
+                let len = 0, prev = p0;
+                for (let i = 1; i <= 24; i++) {
+                    const p = qp(p0, c, p1, i / 24);
+                    len += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+                    prev = p;
+                }
+                const n = Math.max(2, Math.round(len / gap));
+                const pts = [];
+                for (let i = 1; i < n; i++) pts.push(qp(p0, c, p1, i / n));
+                return { cord: `M${f1(p0[0])} ${f1(p0[1])} Q${f1(c[0])} ${f1(c[1])} ${f1(p1[0])} ${f1(p1[1])}`, pts };
+            }
+
+            const pine = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="0" width="6" height="12" fill="#4a3226"/><path d="M0 -58 L16 -30 H-16Z M0 -42 L22 -8 H-22Z M0 -24 L28 12 H-28Z" style="fill:var(--pine)"/><path d="M0 -58 L7 -46 Q0 -42 -7 -46Z M0 -42 L10 -28 Q0 -24 -10 -28Z M0 -24 L13 -8 Q0 -2 -13 -8Z" fill="#f4f2ff"/></g>`;
+            const house = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-26" width="44" height="26" fill="#5b4466"/><path d="M-28 -25 L0 -52 L28 -25Z" fill="#f4f2ff"/><path d="M-28 -25 L0 -52 L28 -25 L22 -25 L0 -44 L-22 -25Z" fill="#c9c4ee"/><rect x="-14" y="-19" width="9" height="12" rx="2" fill="#ffcf6b"/><rect x="5" y="-19" width="9" height="12" rx="2" fill="#ffcf6b" opacity=".85"/></g>`;
+            const candle = (x, y, h) => `<rect x="${x - 6}" y="${y - h}" width="12" height="${h}" rx="2" fill="#f6e6c4"/><rect x="${x - 6}" y="${y - h}" width="5" height="${h}" rx="2" fill="#fff6e0" opacity=".7"/><ellipse cx="${x}" cy="${y - h}" rx="6" ry="2.2" fill="#fff0cf"/><rect x="${x - 9}" y="${y - 3}" width="18" height="5" rx="2.5" fill="#c9923d"/>`;
+            const flame = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="17" cy="-10" fill="#ffb347" opacity=".26"/><g class="flame"><path d="M0 2 C-5 -3 -4 -11 0 -19 C4 -11 5 -3 0 2Z" fill="#ffd45a"/><path d="M0 1 C-2.5 -2 -2 -7 0 -11 C2 -7 2.5 -2 0 1Z" fill="#fff4c2"/></g></g>`;
+            const santa = (x, y, w, h) => `<use href="#santa" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
             const gift = (g) => {
                 const { x, y, w, h, c, r } = g;
                 const lid = Math.round(h * 0.26);
@@ -194,7 +661,64 @@
                 if (g.dots) for (let i = 0; i < 14; i++) dots += `<circle cx="${f1(x + 6 + rnd() * (w - 12))}" cy="${f1(y + lid + 4 + rnd() * (h - lid - 8))}" r="2" fill="#fff" opacity=".45"/>`;
                 return `<g><ellipse cx="${x + w / 2}" cy="${y + h + 2}" rx="${(w * 0.56).toFixed(1)}" ry="8" fill="#1a0905" opacity=".42"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c}"/><rect x="${x}" y="${f1(y + h * 0.58)}" width="${w}" height="${f1(h * 0.42)}" rx="5" fill="#000" opacity=".1"/>${dots}<rect x="${x + w / 2 - 5}" y="${y}" width="10" height="${h}" fill="${r}"/><rect x="${x - 3}" y="${y}" width="${w + 6}" height="${lid}" rx="4" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><rect x="${x + w / 2 - 5}" y="${y}" width="10" height="${lid}" fill="${r}"/><g transform="translate(${x + w / 2} ${y})"><ellipse cx="-11" cy="-5" rx="11" ry="7" transform="rotate(-24 -11 -5)" fill="${r}" stroke="rgba(0,0,0,.28)"/><ellipse cx="11" cy="-5" rx="11" ry="7" transform="rotate(24 11 -5)" fill="${r}" stroke="rgba(0,0,0,.28)"/><circle cy="-2" r="4.5" fill="${r}" stroke="rgba(0,0,0,.28)"/></g></g>`;
             };
-        /* ... existing code ... */
+
+            let s = `<defs>
+                <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+                <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--wall)"/><stop offset="1" style="stop-color:var(--wall2)"/></linearGradient>
+                <linearGradient id="treeG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#335c32"/><stop offset=".45" stop-color="#639652"/><stop offset=".75" stop-color="#4a7b41"/><stop offset="1" stop-color="#2d5230"/></linearGradient>
+                <radialGradient id="warmG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc067" stop-opacity=".75"/><stop offset="1" stop-color="#ffc067" stop-opacity="0"/></radialGradient>
+                <radialGradient id="arcG" cx=".5" cy=".75" r=".75"><stop offset="0" stop-color="#ffe79a"/><stop offset=".5" stop-color="#ff9f3d"/><stop offset="1" stop-color="#a8321e"/></radialGradient>
+                <pattern id="brick" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#b9402f"/><path d="M0 0H40M0 10H40M20 0V10M0 10V20M40 10V20" stroke="#8c2a1f" stroke-width="2" fill="none"/></pattern>
+                <clipPath id="winClip"><rect x="144" y="58" width="312" height="298"/></clipPath>
+                <filter id="paint" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+                <symbol id="santa" viewBox="0 0 80 100">
+                    <ellipse cx="40" cy="97" rx="26" ry="4" fill="#000" opacity=".2"/>
+                    <path d="M12 98 C8 70 16 56 40 56 C64 56 72 70 68 98 Z" fill="#d63a2f"/>
+                    <rect x="12" y="86" width="56" height="9" rx="4.5" fill="#fffaf0"/>
+                    <path d="M14 46 C12 74 28 82 40 82 C52 82 68 74 66 46 C60 40 20 40 14 46Z" fill="#fffaf0"/>
+                    <ellipse cx="40" cy="42" rx="17" ry="14" fill="#ffd8c4"/>
+                    <ellipse cx="31" cy="52" rx="10" ry="7" fill="#fffaf0"/><ellipse cx="49" cy="52" rx="10" ry="7" fill="#fffaf0"/>
+                    <circle cx="40" cy="48" r="4.5" fill="#e8553f"/>
+                    <circle cx="33" cy="41" r="1.8" fill="#4a2a1a"/><circle cx="47" cy="41" r="1.8" fill="#4a2a1a"/>
+                    <circle cx="27" cy="46" r="3.6" fill="#ff9aa2" opacity=".75"/><circle cx="53" cy="46" r="3.6" fill="#ff9aa2" opacity=".75"/>
+                    <path d="M20 34 C22 12 38 4 54 10 C62 14 62 26 60 34 Z" fill="#d63a2f"/>
+                    <rect x="17" y="30" width="46" height="11" rx="5.5" fill="#fffaf0"/>
+                    <circle cx="57" cy="9" r="6" fill="#fffaf0"/>
+                </symbol>
+            </defs><g filter="url(#paint)">`;
+
+            s += `<rect x="-300" y="0" width="1200" height="800" fill="url(#wallG)"/><g opacity=".07">`;
+            for (let x = -280; x < 900; x += 44) s += `<rect x="${x}" y="0" width="20" height="640" fill="#fff"/>`;
+            s += `</g>`;
+
+            s += `<g clip-path="url(#winClip)"><rect x="144" y="58" width="312" height="298" fill="url(#skyG)"/><g style="opacity:var(--star-op)">`;
+            for (let i = 0; i < 48; i++) s += `<circle cx="${f1(144 + rnd() * 312)}" cy="${f1(58 + rnd() * 215)}" r="${f1(0.7 + rnd() * 1.9)}" fill="#fff" opacity="${f1(0.4 + rnd() * 0.5)}"/>`;
+            for (let i = 0; i < 9; i++) s += `<circle cx="${f1(144 + rnd() * 312)}" cy="${f1(70 + rnd() * 200)}" r="${f1(4 + rnd() * 3.5)}" fill="#fff" opacity=".16"/>`;
+            s += `</g><path d="M144 296 Q210 262 290 286 Q370 306 456 278 V356 H144Z" style="fill:var(--hill1)"/>${house(190, 292, 1)}${house(404, 286, 0.9)}${pine(158, 304, 0.8)}${pine(236, 300, 0.95)}${pine(262, 306, 0.7)}${pine(346, 298, 1.1)}${pine(436, 304, 0.8)}<path d="M144 326 Q250 296 340 318 Q410 330 456 312 V356 H144Z" style="fill:var(--hill2)"/></g>`;
+
+            s += `<path d="M130 44H470V370H130Z M144 58V356H456V58Z" fill="#7b4a28" fill-rule="evenodd" stroke="#4a2813" stroke-width="2"/><rect x="294" y="58" width="12" height="298" fill="#7b4a28" stroke="#4a2813" stroke-width="1.5"/><rect x="144" y="196" width="312" height="12" fill="#7b4a28" stroke="#4a2813" stroke-width="1.5"/><path d="M134 50H466M298 62V352M148 200H452" stroke="#a8703f" stroke-width="2" opacity=".6" fill="none"/><path d="M122 48 Q136 22 162 34 Q188 12 220 32 Q254 10 290 34 Q322 14 352 32 Q386 12 416 34 Q446 20 478 48 Q470 58 456 54 H144 Q130 58 122 48Z" fill="#f6f4ff"/><path d="M130 50 Q150 60 175 52 Q200 62 230 52 Q262 62 292 52 Q324 62 354 52 Q386 62 416 52 Q446 60 470 50 L472 56 Q446 66 416 58 Q386 68 354 58 Q324 68 292 58 Q262 68 230 58 Q200 68 175 58 Q150 66 128 56Z" fill="#c8c6ee" opacity=".7"/>`;
+            s += santa(374, 316, 46, 58);
+
+            const curtain = `<path d="M-200 0 H134 C150 90 124 190 140 300 C146 352 130 404 136 450 Q70 474 -200 442 Z" style="fill:var(--curtain)"/><path d="M30 0 C44 120 24 260 40 440 M64 0 C78 120 56 270 72 452 M98 0 C112 110 90 250 104 456" stroke-width="7" fill="none" stroke-linecap="round" style="stroke:var(--curtain2)" opacity=".55"/><path d="M46 0 C60 120 40 260 56 446 M82 0 C96 120 72 270 88 454" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".14"/><path d="M-200 330 Q70 350 138 326 L140 346 Q70 372 -200 352Z" fill="#e8b24a" opacity=".9"/>`;
+            s += curtain + `<g transform="translate(600 0) scale(-1 1)">${curtain}</g><rect x="-300" y="0" width="1200" height="13" fill="#5b3419"/><rect x="-300" y="9" width="1200" height="4" fill="#3b2010"/><circle cx="8" cy="7" r="8" fill="#e8b24a"/><circle cx="592" cy="7" r="8" fill="#e8b24a"/>`;
+            s += `<path d="M104 372 L496 372 L510 396 Q478 406 440 400 Q300 414 160 400 Q122 406 92 396 Z" fill="#c8c6ee"/><path d="M100 376 Q116 352 148 364 Q178 344 214 364 Q246 346 280 366 Q316 346 350 366 Q386 346 420 364 Q452 350 486 366 Q502 360 506 380 Q490 392 450 388 Q300 402 150 388 Q110 392 96 384Z" fill="#f6f4ff"/>`;
+            s += candle(138, 372, 20) + candle(172, 372, 26) + candle(206, 372, 32);
+            s += `<g transform="translate(450 372)"><path d="M-18 -26 H18 L13 0 H-13Z" fill="#c2623a"/><rect x="-21" y="-32" width="42" height="9" rx="3" fill="#d4764a"/><path d="M-4 -30 C-26 -40 -30 -62 -12 -66 C-6 -56 -4 -44 -4 -30Z M4 -30 C26 -40 30 -62 12 -66 C6 -56 4 -44 4 -30Z M0 -30 C-8 -46 -6 -68 0 -76 C6 -68 8 -46 0 -30Z" fill="#5f9a56"/><path d="M-12 -52 C-22 -50 -26 -60 -18 -64 Z M12 -52 C22 -50 26 -60 18 -64 Z" fill="#d63a2f"/><circle cx="-6" cy="-60" r="4" fill="#d63a2f"/><circle cx="7" cy="-58" r="3.5" fill="#d63a2f"/></g>`;
+
+            s += `<rect x="-300" y="626" width="1200" height="14" fill="#4a2412"/><rect x="-300" y="640" width="1200" height="160" style="fill:var(--floor)"/>`;
+            for (const y of [668, 704, 746, 790]) s += `<path d="M-300 ${y}H900" stroke="rgba(0,0,0,.22)" stroke-width="2"/>`;
+            for (let row = 0; row < 4; row++) {
+                const y0 = [640, 668, 704, 746][row], y1 = [668, 704, 746, 800][row];
+                for (let x = -240 + (row % 2) * 48; x < 900; x += 96) s += `<path d="M${x} ${y0}V${y1}" stroke="rgba(0,0,0,.16)" stroke-width="2"/>`;
+            }
+            s += `<ellipse cx="300" cy="742" rx="340" ry="62" fill="#b8322c"/><ellipse cx="300" cy="742" rx="300" ry="46" fill="none" stroke="#f2d9a0" stroke-width="3" stroke-dasharray="10 8" opacity=".85"/><ellipse cx="300" cy="742" rx="260" ry="34" fill="none" stroke="#e8805a" stroke-width="2" opacity=".6"/>`;
+            s += `<rect x="-260" y="548" width="432" height="176" fill="#3f6a4a"/><rect x="-260" y="548" width="432" height="12" fill="#4f8059"/><rect x="14" y="580" width="66" height="120" rx="4" fill="none" stroke="#2c4c34" stroke-width="3"/><rect x="92" y="580" width="66" height="120" rx="4" fill="none" stroke="#2c4c34" stroke-width="3"/><circle cx="72" cy="640" r="4" fill="#e8b24a"/><circle cx="100" cy="640" r="4" fill="#e8b24a"/><rect x="14" y="456" width="140" height="94" fill="#d99a86" stroke="#7a4a35" stroke-width="3"/><path d="M14 456 L154 550 M154 456 L14 550 M84 456 V550" stroke="#9a5a42" stroke-width="3" fill="none" opacity=".55"/><path d="M46 548 V500 Q46 474 82 474 Q118 474 118 500 V548Z" fill="#ffd886" stroke="#7a4a35" stroke-width="3"/><ellipse cx="82" cy="506" rx="56" ry="48" fill="url(#warmG)"/><path d="M72 500 l4 -10 l4 10 l10 2 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6Z" fill="#e8553f"/><rect x="20" y="494" width="24" height="38" rx="12" fill="#2f5a3a" stroke="#f6f4ff" stroke-width="3"/><rect x="120" y="494" width="26" height="30" rx="3" fill="#ffcf6b" stroke="#7a4a35" stroke-width="3"/><rect x="124" y="372" width="26" height="62" fill="#b5402f" stroke="#7a2f20" stroke-width="2"/><rect x="119" y="364" width="36" height="12" rx="5" fill="#f6f4ff"/><path d="M2 470 L88 352 L174 470 Z" fill="#8a5a46"/><path d="M-6 476 L88 346 L182 476 Q154 492 132 474 Q106 494 86 476 Q62 494 40 474 Q16 490 -6 476Z" fill="#f2f0ff"/><path d="M6 474 L88 362 L170 474 Q150 482 132 470 Q108 488 86 470 Q62 488 40 470 Q20 482 6 474Z" fill="#c8c6ee" opacity=".55"/><path d="M72 432 V412 Q72 398 88 398 Q104 398 104 412 V432Z" fill="#ffb347" stroke="#7a4a35" stroke-width="3"/><path d="M60 548 Q-2 556 0 552 V540 H172 V552 Q130 558 60 548Z" fill="#f2f0ff"/>`;
+            s += candle(36, 548, 16) + candle(62, 548, 22);
+            s += `<path d="M440 504 H880 V800 H440Z" fill="url(#brick)" stroke="#7a261b" stroke-width="2"/><path d="M466 780 V650 Q466 598 520 598 Q574 598 574 650 V780Z" fill="#3a1410"/><path d="M474 776 V652 Q474 606 520 606 Q566 606 566 652 V776Z" fill="url(#arcG)"/><rect x="440" y="772" width="440" height="28" fill="#8f2a20" stroke="#6e1e15" stroke-width="2"/><rect x="428" y="484" width="460" height="24" rx="3" fill="#c94a33" stroke="#7a261b" stroke-width="2"/><path d="M422 488 Q440 460 470 474 Q498 452 530 474 Q562 456 590 474 L890 470 V490 H422Z" fill="#f6f4ff"/><path d="M424 492 Q450 500 480 492 Q510 502 540 492 Q570 500 890 492 V498 Q570 508 540 500 Q510 510 480 500 Q450 508 424 500Z" fill="#c8c6ee" opacity=".7"/>`;
+            s += candle(496, 772, 34) + candle(524, 772, 46) + santa(460, 420, 38, 50);
+            s += `<ellipse cx="520" cy="720" rx="220" ry="150" fill="url(#warmG)" opacity=".7"/><circle cx="300" cy="520" r="320" fill="url(#warmG)" opacity=".4"/>`;
+
+            // Bóng gốc cây & tán cây tách lớp nổi bật khỏi nền
             s += `<ellipse cx="300" cy="702" rx="132" ry="18" fill="#1a0905" opacity=".36"/>`;
             s += `<rect x="278" y="644" width="44" height="56" fill="#5b3419" stroke="#3b2010" stroke-width="2"/>`;
             s += `<g style="filter: drop-shadow(0 16px 18px rgba(10, 4, 2, 0.58));">`;
@@ -207,71 +731,322 @@
                     const half = t.hw * (y - t.a) / (t.b - t.a) * 0.92;
                     const x = TREE.cx + (rnd() * 2 - 1) * half;
                     const dir = x < TREE.cx ? -1 : 1;
-                    const col = rnd() < 0.55 ? hl[k % 3] : dk[k % 2];
-                    s += `<path d="M${f1(x)} ${f1(y)} l${dir * (7 + rnd() * 7)} ${f1(5 + rnd() * 5)}" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity="${f1(0.35 + rnd() * 0.3)}"/>`;
+                    s += `<path d="M${f1(x)} ${f1(y)} l${dir * (7 + rnd() * 7)} ${f1(5 + rnd() * 5)}" stroke="${rnd() < 0.55 ? hl[k % 3] : dk[k % 2]}" stroke-width="3" stroke-linecap="round" opacity="${f1(0.35 + rnd() * 0.3)}"/>`;
                 }
             }
             s += `</g>`;
-        /* ... existing code ... */
-        let treeTitle = 'Cây thông Hơi Rét One Party 2';
-        let currentMode = 'dark';
-        let currentTheme = 'aurora';
-        let selectedOrnamentType = 'red-bauble';
-        let pickedPosition = null;
-        let activeViewingId = null;
 
-        // Trạng thái Bốc số & Bắt cặp (bắt đầu trống)
+            const gifts = [
+                { x: 46, y: 662, w: 86, h: 66, c: '#e8a23a', r: '#c8352b' },
+                { x: 124, y: 702, w: 74, h: 60, c: '#5f9163', r: '#c8352b' },
+                { x: 208, y: 678, w: 70, h: 60, c: '#d9422f', r: '#d3dbe8' },
+                { x: 284, y: 702, w: 64, h: 56, c: '#4d93c9', r: '#f4e3a8' },
+                { x: 344, y: 654, w: 80, h: 74, c: '#f1893b', r: '#f6d27a' },
+                { x: 424, y: 670, w: 84, h: 70, c: '#a58be0', r: '#f1d38a', dots: 1 },
+                { x: 538, y: 748, w: 58, h: 48, c: '#c6382e', r: '#5f9a63' },
+                { x: 22, y: 742, w: 80, h: 54, c: '#4f8d63', r: '#c8352b' }
+            ].sort((a, b) => (a.y + a.h) - (b.y + b.h));
+            gifts.forEach(g => { s += gift(g); });
+            s += santa(4, 664, 74, 92) + santa(430, 618, 44, 56) + santa(228, 716, 44, 56) + `</g>`;
+
+            let l = `<defs><radialGradient id="glowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffc067" stop-opacity="0"/></radialGradient></defs>`;
+            let bi = 0;
+            const bulb = (x, y) => {
+                const c = BULB_COLORS[bi++ % BULB_COLORS.length];
+                return `<g transform="translate(${f1(x)} ${f1(y)})"><g class="bulb" style="--d:${(1.8 + rnd() * 1.8).toFixed(2)}s;--dl:${(rnd() * 2.2).toFixed(2)}s"><circle r="8.5" fill="${c}" opacity=".22"/><circle r="5" fill="${c}" opacity=".42"/><circle r="2.8" fill="#fffbe8"/></g></g>`;
+            };
+            const addGarland = (p0, c, p1, gap) => {
+                const g = garland(p0, c, p1, gap);
+                l += `<path d="${g.cord}" fill="none" stroke="#2d1c12" stroke-width="1.3" opacity=".65"/>`;
+                g.pts.forEach(p => { l += bulb(p[0], p[1]); });
+            };
+            addGarland([146, 62], [300, 126], [454, 62], 27);
+            addGarland([146, 160], [300, 214], [454, 150], 30);
+            addGarland([436, 506], [520, 552], [598, 512], 26);
+            addGarland([4, 476], [34, 410], [86, 356], 22);
+            addGarland([90, 356], [140, 410], [176, 476], 22);
+            [[356, 62], [414, 98], [472, 126], [532, 152], [594, 178], [652, 200]].forEach(([y, wFull], i) => {
+                const w = Math.min(treeHW(y) * 0.9, wFull);
+                const up = i % 2 ? -10 : 8;
+                addGarland([TREE.cx - w, y + up], [TREE.cx, y + 48], [TREE.cx + w, y - up], 25);
+            });
+            [[138, 350], [172, 344], [206, 338], [36, 532], [62, 526], [496, 736], [524, 724]].forEach(([x, y], i) => { l += flame(x, y, i > 4 ? 1.3 : 1); });
+            l += `<g transform="translate(300 258)"><circle r="56" fill="url(#glowG)" class="star-pulse"/><g class="star-halo" opacity=".62"><path d="M0 -52V52M-52 0H52M-37 -37L37 37M37 -37L-37 37" stroke="#fff3b0" stroke-width="2.4" stroke-linecap="round"/></g><path class="top-star" d="M0 -34 L10 -11 L36 -10 L16 6 L23 30 L0 16 L-23 30 L-16 6 L-36 -10 L-10 -11Z" fill="#ffd166" stroke="#fff6cf" stroke-width="2.4" stroke-linejoin="round"/></g>`;
+
+            document.getElementById('scene-static').innerHTML = s;
+            document.getElementById('scene-lights').innerHTML = l;
+        }
+
+        /* --- TRẠNG THÁI ỨNG DỤNG --- */
+        let db = null, useFirebase = false, myId = null, canWrite = true, canEditTitle = true, editingId = null, myNotes = [], writeChain = Promise.resolve();
+        let ornaments = [];
+        let treeTitle = 'Cây thông Hơi Rét One Party 2';
+        let currentMode = 'dark', currentTheme = 'aurora', selectedOrnamentType = 'red-bauble', pickedPosition = null, activeViewingId = null;
+
         let luckyParticipants = [];
         let luckyPairs = [];
         let isSpinning = false;
-        /* ... existing code ... */
+
+        /* --- ÂM THANH HỘP NHẠC --- */
+        let audioCtx = null, masterFilter = null, masterGain = null, delayNode = null, delayFeedback = null;
+        let isAudioPlaying = false, melodyTimer = null, currentTrackId = 'we-wish', noteIndex = 0;
+
+        const MUSIC_TRACKS = [
+            { id: 'we-wish', title: 'We Wish You a Merry Christmas', subtitle: 'Ấm áp, rộn ràng · Mặc định', notes: [ { f: 392.00, d: 340, b: 196.00 }, { f: 523.25, d: 340, b: 261.63 }, { f: 523.25, d: 170 }, { f: 587.33, d: 170 }, { f: 523.25, d: 170 }, { f: 493.88, d: 170 }, { f: 440.00, d: 340, b: 220.00 }, { f: 440.00, d: 340 }, { f: 440.00, d: 340 }, { f: 587.33, d: 340, b: 293.66 }, { f: 587.33, d: 170 }, { f: 659.25, d: 170 }, { f: 587.33, d: 170 }, { f: 523.25, d: 170 }, { f: 493.88, d: 340, b: 246.94 }, { f: 392.00, d: 340 }, { f: 392.00, d: 340 }, { f: 659.25, d: 340, b: 261.63 }, { f: 659.25, d: 170 }, { f: 698.46, d: 170 }, { f: 659.25, d: 170 }, { f: 587.33, d: 170 }, { f: 523.25, d: 340, b: 220.00 }, { f: 440.00, d: 340 }, { f: 392.00, d: 170 }, { f: 392.00, d: 170 }, { f: 440.00, d: 340, b: 174.61 }, { f: 587.33, d: 340, b: 196.00 }, { f: 493.88, d: 340, b: 246.94 }, { f: 523.25, d: 820, b: 261.63 } ] },
+            { id: 'silent-night', title: 'Silent Night', subtitle: 'Dịu êm, mơ màng · Đêm thánh vô cùng', notes: [ { f: 392.00, d: 620, b: 196.00 }, { f: 440.00, d: 240 }, { f: 392.00, d: 460 }, { f: 329.63, d: 1120, b: 261.63 }, { f: 392.00, d: 620, b: 196.00 }, { f: 440.00, d: 240 }, { f: 392.00, d: 460 }, { f: 329.63, d: 1120, b: 261.63 }, { f: 587.33, d: 820, b: 293.66 }, { f: 587.33, d: 420 }, { f: 493.88, d: 1080, b: 246.94 }, { f: 523.25, d: 820, b: 261.63 }, { f: 523.25, d: 420 }, { f: 392.00, d: 1080, b: 196.00 }, { f: 440.00, d: 820, b: 220.00 }, { f: 440.00, d: 420 }, { f: 523.25, d: 600, b: 261.63 }, { f: 493.88, d: 260 }, { f: 440.00, d: 440 }, { f: 392.00, d: 600, b: 196.00 }, { f: 440.00, d: 260 }, { f: 392.00, d: 440 }, { f: 329.63, d: 1200, b: 261.63 } ] },
+            { id: 'jingle-bells', title: 'Jingle Bells (Bản Hộp Nhạc)', subtitle: 'Nhẹ nhàng, trong trẻo · Có hợp âm đệm', notes: [ { f: 659.25, d: 300, b: 261.63 }, { f: 659.25, d: 300 }, { f: 659.25, d: 600, b: 261.63 }, { f: 659.25, d: 300, b: 261.63 }, { f: 659.25, d: 300 }, { f: 659.25, d: 600, b: 261.63 }, { f: 659.25, d: 300, b: 261.63 }, { f: 783.99, d: 300 }, { f: 523.25, d: 440, b: 261.63 }, { f: 587.33, d: 180 }, { f: 659.25, d: 920, b: 261.63 }, { f: 698.46, d: 300, b: 174.61 }, { f: 698.46, d: 300 }, { f: 698.46, d: 420, b: 174.61 }, { f: 698.46, d: 190 }, { f: 698.46, d: 300, b: 261.63 }, { f: 659.25, d: 300 }, { f: 659.25, d: 300 }, { f: 659.25, d: 190 }, { f: 783.99, d: 300, b: 196.00 }, { f: 783.99, d: 300 }, { f: 698.46, d: 300 }, { f: 587.33, d: 300 }, { f: 523.25, d: 1050, b: 261.63 } ] }
+        ];
+
+        function ensureAudioCtx() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                masterFilter = audioCtx.createBiquadFilter(); masterFilter.type = 'lowpass'; masterFilter.frequency.setValueAtTime(2400, audioCtx.currentTime); masterFilter.Q.setValueAtTime(0.6, audioCtx.currentTime);
+                masterGain = audioCtx.createGain(); masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+                delayNode = audioCtx.createDelay(); delayNode.delayTime.setValueAtTime(0.28, audioCtx.currentTime);
+                delayFeedback = audioCtx.createGain(); delayFeedback.gain.setValueAtTime(0.28, audioCtx.currentTime);
+                const wetGain = audioCtx.createGain(); wetGain.gain.setValueAtTime(0.26, audioCtx.currentTime);
+                masterFilter.connect(masterGain); masterGain.connect(audioCtx.destination);
+                masterFilter.connect(delayNode); delayNode.connect(delayFeedback); delayFeedback.connect(delayNode); delayNode.connect(wetGain); wetGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function playCelestaNote(freq, durationSec, volume = 0.085) {
+            if (!audioCtx || !masterFilter) return;
+            const now = audioCtx.currentTime;
+            const oscMain = audioCtx.createOscillator(); oscMain.type = 'sine'; oscMain.frequency.setValueAtTime(freq, now);
+            const oscHarm = audioCtx.createOscillator(); oscHarm.type = 'triangle'; oscHarm.frequency.setValueAtTime(freq * 2, now);
+            const gainMain = audioCtx.createGain(), gainHarm = audioCtx.createGain();
+            gainMain.gain.setValueAtTime(0.0001, now); gainMain.gain.linearRampToValueAtTime(volume, now + 0.025); gainMain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec + 0.75);
+            gainHarm.gain.setValueAtTime(0.0001, now); gainHarm.gain.linearRampToValueAtTime(volume * 0.16, now + 0.015); gainHarm.gain.exponentialRampToValueAtTime(0.0005, now + durationSec * 0.55 + 0.3);
+            oscMain.connect(gainMain); oscHarm.connect(gainHarm); gainMain.connect(masterFilter); gainHarm.connect(masterFilter);
+            oscMain.start(now); oscHarm.start(now); oscMain.stop(now + durationSec + 0.85); oscHarm.stop(now + durationSec + 0.6);
+        }
+        function playChimeSound() {
+            if (!isAudioPlaying && !audioCtx) return;
+            try { ensureAudioCtx(); playCelestaNote(1046.50, 0.35, 0.06); setTimeout(() => playCelestaNote(1567.98, 0.45, 0.045), 60); } catch (e) {}
+        }
+        function getCurrentTrack() { return MUSIC_TRACKS.find(t => t.id === currentTrackId) || MUSIC_TRACKS[0]; }
+        function renderTrackList() {
+            const list = document.getElementById('track-list'), label = document.getElementById('current-track-label'), playPauseBtn = document.getElementById('btn-play-pause');
+            if (!list) return;
+            const activeTrack = getCurrentTrack();
+            label.textContent = (isAudioPlaying ? 'Đang phát: ' : 'Đang chọn: ') + activeTrack.title;
+            playPauseBtn.textContent = isAudioPlaying ? 'Tạm dừng' : 'Phát';
+            list.innerHTML = '';
+            MUSIC_TRACKS.forEach(track => {
+                const isSelected = track.id === currentTrackId;
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt' + (isSelected ? ' active' : '');
+                btn.onclick = () => selectTrack(track.id);
+                btn.innerHTML = `<div class="min-w-0"><p class="text-xs font-semibold truncate">${track.title}</p><p class="text-[10px] t-muted truncate">${track.subtitle}</p></div><span class="text-xs shrink-0">${isSelected ? (isAudioPlaying ? 'Đang phát' : '✓') : '▶'}</span>`;
+                list.appendChild(btn);
+            });
+        }
+        function toggleAudioMenu(e) { if (e) e.stopPropagation(); document.getElementById('music-popover').classList.toggle('hidden'); renderTrackList(); }
+        window.toggleAudioMenu = toggleAudioMenu; window.toggleAudioPlayback = toggleAudioPlayback; window.selectTrack = selectTrack;
+        document.addEventListener('click', (e) => {
+            const popover = document.getElementById('music-popover'), btnAudio = document.getElementById('btn-audio');
+            if (popover && !popover.classList.contains('hidden') && !popover.contains(e.target) && !btnAudio.contains(e.target)) popover.classList.add('hidden');
+        });
+        function selectTrack(trackId) {
+            currentTrackId = trackId; noteIndex = 0; clearTimeout(melodyTimer);
+            ensureAudioCtx(); isAudioPlaying = true; updateAudioIcons(); renderTrackList(); playNextNote();
+            showToast(`Đang phát: ${getCurrentTrack().title}`);
+        }
+        function updateAudioIcons() {
+            document.getElementById('icon-sound-off').classList.toggle('hidden', isAudioPlaying);
+            document.getElementById('icon-sound-on').classList.toggle('hidden', !isAudioPlaying);
+        }
+        function playNextNote() {
+            if (!isAudioPlaying) return;
+            const note = getCurrentTrack().notes[noteIndex];
+            playCelestaNote(note.f, note.d / 1000, 0.085);
+            if (note.b) playCelestaNote(note.b, (note.d / 1000) * 1.8, 0.042);
+            noteIndex = (noteIndex + 1) % getCurrentTrack().notes.length;
+            melodyTimer = setTimeout(playNextNote, note.d);
+        }
+        function toggleAudioPlayback() {
+            if (!isAudioPlaying) { ensureAudioCtx(); isAudioPlaying = true; updateAudioIcons(); renderTrackList(); playNextNote(); showToast(`Đang phát: ${getCurrentTrack().title}`); }
+            else { isAudioPlaying = false; clearTimeout(melodyTimer); updateAudioIcons(); renderTrackList(); showToast('Đã tạm dừng nhạc'); }
+        }
+
+        const LS_KEY = 'deco-my-tree-v1';
+        function readStore() { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) { return {}; } }
+        function writeStore(partial) { try { localStorage.setItem(LS_KEY, JSON.stringify({ ...readStore(), ...partial })); } catch (e) {} }
+
+        function applyMode(mode, sync = true) {
+            currentMode = mode; document.documentElement.setAttribute('data-mode', mode); renderThemeBackground();
+            document.getElementById('icon-sun')?.classList.toggle('hidden', mode === 'light');
+            document.getElementById('icon-moon')?.classList.toggle('hidden', mode === 'dark');
+            if (sync) writeStore({ mode });
+        }
+        window.toggleMode = function() { const next = currentMode === 'dark' ? 'light' : 'dark'; applyMode(next, true); showToast(next === 'light' ? 'Đã bật chế độ Sáng' : 'Đã bật chế độ Tối'); };
+        function applyTheme(themeId, sync = true) { currentTheme = themeId; document.documentElement.setAttribute('data-theme', themeId); renderThemeBackground(); renderThemesList(); if (sync) writeStore({ theme: themeId }); }
+        function renderThemeBackground() {
+            const layer = document.getElementById('theme-bg-layer'); layer.innerHTML = '';
+            const dark = currentMode === 'dark'; layer.style.opacity = dark ? '0.9' : '0.45';
+            if (dark) for (let i = 0; i < 28; i++) { const s = document.createElement('div'); s.className = 'twinkle-star'; const sz = Math.random() * 2.4 + 1; s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*62}%;--duration:${Math.random()*3+2}s;--delay:${Math.random()*4}s;`; layer.appendChild(s); }
+            for (let i = 0; i < 14; i++) { const orb = document.createElement('div'); orb.className = 'bokeh-orb'; const sz = Math.random() * 18 + 8; orb.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;bottom:-30px;background:radial-gradient(circle,rgba(255,226,150,0.75),rgba(255,160,70,0.25),transparent);--orb-dur:${Math.random()*8+9}s;--orb-delay:${Math.random()*8}s;`; layer.appendChild(orb); }
+        }
+        function renderThemesList() {
+            const list = document.getElementById('themes-list'); if (!list) return; list.innerHTML = '';
+            THEMES.forEach(t => {
+                const active = t.id === currentTheme; const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt theme' + (active ? ' active' : '');
+                btn.innerHTML = `<span class="w-10 h-10 rounded-xl shrink-0 shadow-inner border border-white/20" style="background:${t.swatch}"></span><span class="flex-1 min-w-0"><span class="block text-sm font-bold">${t.name}</span><span class="block text-[11px] truncate" style="color:var(--text-muted)">${t.desc}</span></span>${active ? '<span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>' : ''}`;
+                btn.onclick = () => { applyTheme(t.id, true); showToast(`Đã đổi sang nền: ${t.name}`); };
+                list.appendChild(btn);
+            });
+        }
         function renderTreeTitle() {
             const el = document.getElementById('tree-title');
-            if (treeTitle.trim() === 'Cây thông Hơi Rét One Party 2') {
-                el.innerHTML = 'Cây thông<br>Hơi Rét One Party 2';
-            } else {
-                el.textContent = treeTitle;
-            }
+            el.innerHTML = treeTitle.trim() === 'Cây thông Hơi Rét One Party 2' ? 'Cây thông<br>Hơi Rét One Party 2' : escapeHtml(treeTitle);
             document.title = `${treeTitle}`;
         }
-        /* ... existing code ... */
+        function generateTreePosition() {
+            const yPx = 320 + Math.random() * (654 - 320);
+            const half = treeHW(yPx) * 0.84;
+            const xPx = TREE.cx + (Math.random() * 2 - 1) * half;
+            return { x: Number((xPx / 6).toFixed(1)), y: Number((yPx / 8).toFixed(1)) };
+        }
+        function renderOrnaments() {
+            const layer = document.getElementById('ornaments-layer'); layer.innerHTML = '';
+            ornaments.forEach((item, idx) => {
+                const tpl = ORNAMENT_SVGS[item.type] || ORNAMENT_SVGS['red-bauble'];
+                const el = document.createElement('button'); el.type = 'button'; el.className = 'ornament-item pointer-events-auto focus:outline-none';
+                el.style.left = `${item.x}%`; el.style.top = `${item.y}%`;
+                el.style.setProperty('--sway-duration', `${3.2 + (idx % 4) * 0.65}s`); el.style.setProperty('--sway-delay', `${(idx % 5) * 0.35}s`);
+                el.setAttribute('aria-label', `Lời chúc từ ${item.sender}`); el.innerHTML = tpl.svg;
+                el.onclick = () => { playChimeSound(); openViewWishModal(item.id); };
+                layer.appendChild(el);
+            });
+            document.getElementById('ornament-count-badge').textContent = ornaments.length;
+        }
+        function updatePosPin() {
+            const pin = document.getElementById('picked-pos-pin'), hint = document.getElementById('pos-picker-hint');
+            if (!pin || !hint) return;
+            if (pickedPosition) {
+                pin.innerHTML = (ORNAMENT_SVGS[selectedOrnamentType] || ORNAMENT_SVGS['red-bauble']).svg;
+                pin.style.left = `${pickedPosition.x}%`; pin.style.top = `${pickedPosition.y}%`;
+                pin.classList.remove('hidden'); hint.textContent = 'Đã chọn vị trí (chạm để đổi)';
+            } else { pin.classList.add('hidden'); hint.textContent = 'Chạm vào tán cây để chọn chỗ'; }
+        }
+        window.handlePickTreePosition = function(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const relX = (e.clientX - rect.left) / rect.width, relY = (e.clientY - rect.top) / rect.height;
+            const yPx = Math.max(312, Math.min(660, relY * 800));
+            const half = treeHW(yPx) * 0.88;
+            const clampedX = Math.max(TREE.cx - half, Math.min(TREE.cx + half, relX * 600));
+            pickedPosition = { x: Number((clampedX / 6).toFixed(1)), y: Number((yPx / 8).toFixed(1)) };
+            updatePosPin(); playChimeSound();
+        };
+        window.resetPickedPosition = function() { pickedPosition = null; updatePosPin(); };
+        function renderOrnamentPicker() {
+            const picker = document.getElementById('ornament-picker'); picker.innerHTML = '';
+            ORNAMENT_KEYS.forEach(key => {
+                const item = ORNAMENT_SVGS[key], btn = document.createElement('button');
+                btn.type = 'button'; btn.className = 'opt picker' + (key === selectedOrnamentType ? ' active' : '');
+                btn.innerHTML = `<span class="w-9 h-10 mb-1 flex items-center justify-center">${item.svg}</span><span class="text-[10px] font-semibold truncate w-full text-center">${item.label}</span>`;
+                btn.onclick = () => { selectedOrnamentType = key; renderOrnamentPicker(); updatePosPin(); playChimeSound(); };
+                picker.appendChild(btn);
+            });
+        }
+
+        window.openModal = function(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); };
+        window.closeModal = function(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); };
+        document.querySelectorAll('[id^="modal-"]').forEach(modal => { modal.addEventListener('click', (e) => { if (e.target === modal) window.closeModal(modal.id); }); });
+
+        window.openDecorateModal = function() {
+            if (db && !canWrite) { showToast('Bạn cần được cấp quyền để treo lời chúc'); return; }
+            editingId = null; document.getElementById('decorate-title').textContent = 'Treo đồ trang trí & lời chúc';
+            document.getElementById('btn-submit-wish').textContent = 'Treo lên cây'; document.getElementById('decorate-form').reset();
+            document.getElementById('sender-name').value = readStore().senderName || '';
+            selectedOrnamentType = 'red-bauble'; pickedPosition = null; renderOrnamentPicker(); updatePosPin();
+            window.openModal('modal-decorate');
+        };
+        window.handleSaveOrnament = async function(e) {
+            e.preventDefault();
+            const sender = document.getElementById('sender-name').value.trim(), message = document.getElementById('wish-message').value.trim();
+            if (!sender || !message || !canWrite) return;
+            const btn = document.getElementById('btn-submit-wish'); btn.disabled = true; const wasEditing = editingId;
+            try {
+                if (wasEditing) await saveMyNotes(list => list.map(n => n.id === wasEditing ? { ...n, type: selectedOrnamentType, sender, message, ...(pickedPosition ? { x: pickedPosition.x, y: pickedPosition.y } : {}) } : n));
+                else {
+                    const pos = pickedPosition || generateTreePosition(), now = new Date();
+                    const dateStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+                    await saveMyNotes(list => [...list, { id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: selectedOrnamentType, sender, message, x: pos.x, y: pos.y, date: dateStr, createdAt: Date.now() }]);
+                }
+                writeStore({ senderName: sender }); editingId = null; pickedPosition = null; window.closeModal('modal-decorate'); playChimeSound();
+                showToast(wasEditing ? 'Đã cập nhật lời chúc!' : 'Đã treo lời chúc lên cây thông!');
+            } catch (err) { console.error(err); showToast('Có lỗi khi lưu lời chúc.'); } finally { btn.disabled = false; }
+        };
+        function openViewWishModal(id) {
+            const item = ornaments.find(o => o.id === id); if (!item) return; activeViewingId = id;
+            document.getElementById('view-ornament-icon').innerHTML = (ORNAMENT_SVGS[item.type] || ORNAMENT_SVGS['red-bauble']).svg;
+            document.getElementById('view-sender-name').textContent = item.sender; document.getElementById('view-wish-message').textContent = item.message;
+            document.getElementById('view-wish-date').textContent = item.date || '';
+            const own = document.getElementById('own-actions'), isMine = !!myId && item.ownerId === myId;
+            own.classList.toggle('hidden', !isMine); own.classList.toggle('flex', isMine);
+            window.openModal('modal-view-wish');
+        }
+        window.deleteCurrentOrnament = async function() {
+            const id = activeViewingId, item = ornaments.find(o => o.id === id);
+            if (!id || !item || item.ownerId !== myId) return;
+            try { await saveMyNotes(list => list.filter(n => n.id !== id)); window.closeModal('modal-view-wish'); activeViewingId = null; showToast('Đã gỡ lời chúc của bạn.'); }
+            catch (e) { console.error(e); showToast('Không thể gỡ món này.'); }
+        };
+        window.startEditCurrent = function() {
+            const item = ornaments.find(o => o.id === activeViewingId);
+            if (!item || !canWrite || item.ownerId !== myId) return;
+            editingId = item.id; selectedOrnamentType = ORNAMENT_SVGS[item.type] ? item.type : 'red-bauble';
+            pickedPosition = (typeof item.x === 'number' && typeof item.y === 'number') ? { x: item.x, y: item.y } : null;
+            renderOrnamentPicker(); updatePosPin();
+            document.getElementById('sender-name').value = item.sender || ''; document.getElementById('wish-message').value = item.message || '';
+            document.getElementById('decorate-title').textContent = 'Sửa lời chúc của bạn'; document.getElementById('btn-submit-wish').textContent = 'Lưu thay đổi';
+            window.closeModal('modal-view-wish'); window.openModal('modal-decorate');
+        };
+        window.openEditTitleModal = function() { document.getElementById('input-tree-title').value = treeTitle; window.openModal('modal-edit-title'); };
+        window.handleSaveTitle = async function(e) {
+            e.preventDefault(); const val = document.getElementById('input-tree-title').value.trim(); if (!val || !canEditTitle) return;
+            try { if (useFirebase && db) await setDoc(doc(db, 'settings', 'main'), { title: val }, { merge: true }); else writeStore({ title: val }); treeTitle = val; renderTreeTitle(); window.closeModal('modal-edit-title'); showToast('Đã cập nhật tên cây thông!'); }
+            catch (err) { console.error(err); showToast('Không thể đổi tên cây.'); }
+        };
+        window.openMessagesModal = function() {
+            const list = document.getElementById('messages-list'); list.innerHTML = '';
+            document.getElementById('total-wishes-label').textContent = `${ornaments.length} lời chúc`;
+            if (ornaments.length === 0) list.innerHTML = `<div class="text-center py-8 text-sm" style="color:var(--text-muted)">Chưa có lời chúc nào. Hãy là người đầu tiên trang trí cây thông nhé!</div>`;
+            else [...ornaments].reverse().forEach(item => {
+                const card = document.createElement('div'); card.className = 'sub-card rounded-2xl p-3 hover:border-amber-400/50 transition cursor-pointer flex items-center gap-3';
+                card.onclick = () => { window.closeModal('modal-messages'); openViewWishModal(item.id); };
+                card.innerHTML = `<div class="w-10 h-11 shrink-0 flex items-center justify-center">${(ORNAMENT_SVGS[item.type] || ORNAMENT_SVGS['red-bauble']).svg}</div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-2"><h4 class="font-bold text-sm text-amber-400 truncate">${escapeHtml(item.sender)}${myId && item.ownerId === myId ? ' <span class="text-[10px] font-semibold opacity-70">· của bạn</span>' : ''}</h4><span class="text-[10px] shrink-0" style="color:var(--text-muted)">${item.date || ''}</span></div><p class="text-xs mt-0.5 line-clamp-2 opacity-90">${escapeHtml(item.message)}</p></div>`;
+                list.appendChild(card);
+            });
+            window.openModal('modal-messages');
+        };
+
         /* ============================================================
            TÍNH NĂNG BỐC SỐ TẶNG QUÀ & QUAY BẮT CẶP
         ============================================================ */
         window.openLuckyNumberModal = function() {
             const nameInput = document.getElementById('lucky-name-input');
-            if (nameInput && !nameInput.value) {
-                nameInput.value = readStore().senderName || '';
-            }
-            renderLuckyUI();
-            window.openModal('modal-lucky');
+            if (nameInput && !nameInput.value) nameInput.value = readStore().senderName || '';
+            renderLuckyUI(); window.openModal('modal-lucky');
         };
-
         window.switchLuckyTab = function(tab) {
             ['join', 'list', 'match'].forEach(t => {
                 document.getElementById(`tab-lucky-${t}`).classList.toggle('active', t === tab);
                 const panel = document.getElementById(`panel-lucky-${t}`);
                 panel.classList.toggle('hidden', t !== tab);
-                if (t === tab && t !== 'join') panel.classList.add('flex');
-                else if (t !== 'join') panel.classList.remove('flex');
+                if (t === tab && t !== 'join') panel.classList.add('flex'); else if (t !== 'join') panel.classList.remove('flex');
             });
             renderLuckyUI();
         };
-
         function generateUniqueLuckyNumber() {
             const used = new Set(luckyParticipants.map(p => Number(p.number)));
-            luckyPairs.forEach(pair => {
-                used.add(Number(pair.a.number));
-                used.add(Number(pair.b.number));
-            });
-            const pool = [];
-            for (let i = 1; i <= 99; i++) {
-                if (!used.has(i)) pool.push(i);
-            }
+            luckyPairs.forEach(pair => { used.add(Number(pair.a.number)); used.add(Number(pair.b.number)); });
+            const pool = []; for (let i = 1; i <= 99; i++) if (!used.has(i)) pool.push(i);
             if (pool.length === 0) return Math.floor(Math.random() * 900) + 100;
             return pool[Math.floor(Math.random() * pool.length)];
         }
-
         function renderLuckyUI() {
             const waitingCount = luckyParticipants.length;
             document.getElementById('lucky-count-badge').textContent = waitingCount;
@@ -279,263 +1054,159 @@
             document.getElementById('lucky-waiting-count').textContent = waitingCount;
             document.getElementById('lucky-pairs-count').textContent = luckyPairs.length;
 
-            const mineWaiting = luckyParticipants.find(p => p.id === myId);
-            const minePair = luckyPairs.find(pair => pair.a.id === myId || pair.b.id === myId);
-            const myCard = document.getElementById('my-lucky-card');
-            const form = document.getElementById('lucky-form');
-
+            const mineWaiting = luckyParticipants.find(p => p.id === myId), minePair = luckyPairs.find(pair => pair.a.id === myId || pair.b.id === myId);
+            const myCard = document.getElementById('my-lucky-card'), form = document.getElementById('lucky-form');
             if (mineWaiting) {
-                myCard.classList.remove('hidden');
-                form.classList.add('hidden');
+                myCard.classList.remove('hidden'); form.classList.add('hidden');
                 document.getElementById('my-lucky-number').textContent = String(mineWaiting.number).padStart(2, '0');
                 document.getElementById('my-lucky-name').textContent = mineWaiting.name;
                 document.getElementById('my-lucky-status').textContent = 'Đang chờ quay bắt cặp...';
             } else if (minePair) {
-                const me = minePair.a.id === myId ? minePair.a : minePair.b;
-                const partner = minePair.a.id === myId ? minePair.b : minePair.a;
-                myCard.classList.remove('hidden');
-                form.classList.add('hidden');
+                const me = minePair.a.id === myId ? minePair.a : minePair.b, partner = minePair.a.id === myId ? minePair.b : minePair.a;
+                myCard.classList.remove('hidden'); form.classList.add('hidden');
                 document.getElementById('my-lucky-number').textContent = String(me.number).padStart(2, '0');
                 document.getElementById('my-lucky-name').textContent = me.name;
                 document.getElementById('my-lucky-status').textContent = `Đã ghép cặp với: #${String(partner.number).padStart(2, '0')} ${partner.name}`;
-            } else {
-                myCard.classList.add('hidden');
-                form.classList.remove('hidden');
-            }
+            } else { myCard.classList.add('hidden'); form.classList.remove('hidden'); }
 
-            const listEl = document.getElementById('lucky-participants-list');
-            listEl.innerHTML = '';
-            if (luckyParticipants.length === 0) {
-                listEl.innerHTML = `<div class="text-center py-6 text-xs" style="color:var(--text-muted)">Chưa có ai đang chờ bắt cặp.</div>`;
-            } else {
-                [...luckyParticipants].sort((a, b) => a.number - b.number).forEach(p => {
-                    const row = document.createElement('div');
-                    row.className = 'sub-card rounded-xl px-3 py-2 flex items-center justify-between gap-2';
-                    row.innerHTML = `
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="font-display font-extrabold text-base text-amber-400 w-8 text-center shrink-0">#${String(p.number).padStart(2, '0')}</span>
-                            <span class="text-sm font-bold truncate">${escapeHtml(p.name)}</span>
-                        </div>
-                        <button type="button" class="text-xs text-rose-400 hover:underline font-bold shrink-0">Xoá</button>
-                    `;
-                    row.querySelector('button').onclick = () => deleteLuckyParticipant(p.id);
-                    listEl.appendChild(row);
-                });
-            }
+            const listEl = document.getElementById('lucky-participants-list'); listEl.innerHTML = '';
+            if (luckyParticipants.length === 0) listEl.innerHTML = `<div class="text-center py-6 text-xs" style="color:var(--text-muted)">Chưa có ai đang chờ bắt cặp.</div>`;
+            else [...luckyParticipants].sort((a, b) => a.number - b.number).forEach(p => {
+                const row = document.createElement('div'); row.className = 'sub-card rounded-xl px-3 py-2 flex items-center justify-between gap-2';
+                row.innerHTML = `<div class="flex items-center gap-2.5 min-w-0"><span class="font-display font-extrabold text-base text-amber-400 w-8 text-center shrink-0">#${String(p.number).padStart(2, '0')}</span><span class="text-sm font-bold truncate">${escapeHtml(p.name)}</span></div><button type="button" class="text-xs text-rose-400 hover:underline font-bold shrink-0">Xoá</button>`;
+                row.querySelector('button').onclick = () => deleteLuckyParticipant(p.id); listEl.appendChild(row);
+            });
 
-            const pairsEl = document.getElementById('lucky-pairs-list');
-            pairsEl.innerHTML = '';
-            if (luckyPairs.length === 0) {
-                pairsEl.innerHTML = `<div class="text-center py-4 text-xs" style="color:var(--text-muted)">Chưa có cặp nào được quay.</div>`;
-            } else {
-                [...luckyPairs].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).forEach(pair => {
-                    const row = document.createElement('div');
-                    row.className = 'sub-card rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs';
-                    row.innerHTML = `
-                        <span class="font-bold truncate flex-1 text-left"><span class="text-amber-400">#${String(pair.a.number).padStart(2, '0')}</span> ${escapeHtml(pair.a.name)}</span>
-                        <span class="opacity-60 font-bold shrink-0">với</span>
-                        <span class="font-bold truncate flex-1 text-right"><span class="text-amber-400">#${String(pair.b.number).padStart(2, '0')}</span> ${escapeHtml(pair.b.name)}</span>
-                    `;
-                    pairsEl.appendChild(row);
-                });
-            }
+            const pairsEl = document.getElementById('lucky-pairs-list'); pairsEl.innerHTML = '';
+            if (luckyPairs.length === 0) pairsEl.innerHTML = `<div class="text-center py-4 text-xs" style="color:var(--text-muted)">Chưa có cặp nào được quay.</div>`;
+            else [...luckyPairs].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).forEach(pair => {
+                const row = document.createElement('div'); row.className = 'sub-card rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs';
+                row.innerHTML = `<span class="font-bold truncate flex-1 text-left"><span class="text-amber-400">#${String(pair.a.number).padStart(2, '0')}</span> ${escapeHtml(pair.a.name)}</span><span class="opacity-60 font-bold shrink-0">với</span><span class="font-bold truncate flex-1 text-right"><span class="text-amber-400">#${String(pair.b.number).padStart(2, '0')}</span> ${escapeHtml(pair.b.name)}</span>`;
+                pairsEl.appendChild(row);
+            });
         }
-
         window.handleRegisterLuckyNumber = async function(e) {
-            e.preventDefault();
-            const name = document.getElementById('lucky-name-input').value.trim();
-            if (!name) return;
-            const btn = document.getElementById('btn-get-lucky');
-            btn.disabled = true;
+            e.preventDefault(); const name = document.getElementById('lucky-name-input').value.trim(); if (!name) return;
+            const btn = document.getElementById('btn-get-lucky'); btn.disabled = true;
             try {
-                const number = generateUniqueLuckyNumber();
-                const entry = { id: myId, name, number, createdAt: Date.now() };
+                const number = generateUniqueLuckyNumber(), entry = { id: myId, name, number, createdAt: Date.now() };
                 writeStore({ senderName: name });
-                if (useFirebase && db) {
-                    await setDoc(doc(db, 'lucky_pool', myId), entry);
-                } else {
-                    luckyParticipants = luckyParticipants.filter(p => p.id !== myId);
-                    luckyParticipants.push(entry);
-                    writeStore({ localLuckyPool: luckyParticipants });
-                    renderLuckyUI();
-                }
-                playChimeSound();
-                showToast(`Bạn nhận được số #${String(number).padStart(2, '0')}!`);
-            } catch (err) {
-                console.error(err);
-                showToast('Không thể lưu số lúc này.');
-            } finally {
-                btn.disabled = false;
-            }
+                if (useFirebase && db) await setDoc(doc(db, 'lucky_pool', myId), entry);
+                else { luckyParticipants = luckyParticipants.filter(p => p.id !== myId); luckyParticipants.push(entry); writeStore({ localLuckyPool: luckyParticipants }); renderLuckyUI(); }
+                playChimeSound(); showToast(`Bạn nhận được số #${String(number).padStart(2, '0')}!`);
+            } catch (err) { console.error(err); showToast('Không thể lưu số lúc này.'); } finally { btn.disabled = false; }
         };
-
         async function deleteLuckyParticipant(id) {
-            try {
-                if (useFirebase && db) {
-                    await deleteDoc(doc(db, 'lucky_pool', id));
-                } else {
-                    luckyParticipants = luckyParticipants.filter(p => p.id !== id);
-                    writeStore({ localLuckyPool: luckyParticipants });
-                    renderLuckyUI();
-                }
-                showToast('Đã xoá khỏi danh sách chờ.');
-            } catch (err) {
-                console.error(err);
-                showToast('Lỗi khi xoá.');
-            }
+            try { if (useFirebase && db) await deleteDoc(doc(db, 'lucky_pool', id)); else { luckyParticipants = luckyParticipants.filter(p => p.id !== id); writeStore({ localLuckyPool: luckyParticipants }); renderLuckyUI(); } showToast('Đã xoá khỏi danh sách chờ.'); }
+            catch (err) { console.error(err); showToast('Lỗi khi xoá.'); }
         }
-
         window.handleResetLuckyPool = async function() {
             if (luckyParticipants.length === 0) return;
-            try {
-                if (useFirebase && db) {
-                    await Promise.all(luckyParticipants.map(p => deleteDoc(doc(db, 'lucky_pool', p.id))));
-                } else {
-                    luckyParticipants = [];
-                    writeStore({ localLuckyPool: [] });
-                    renderLuckyUI();
-                }
-                showToast('Đã xoá toàn bộ danh sách chờ.');
-            } catch (err) {
-                console.error(err);
-                showToast('Lỗi khi xoá danh sách.');
-            }
+            try { if (useFirebase && db) await Promise.all(luckyParticipants.map(p => deleteDoc(doc(db, 'lucky_pool', p.id)))); else { luckyParticipants = []; writeStore({ localLuckyPool: [] }); renderLuckyUI(); } showToast('Đã xoá toàn bộ danh sách chờ.'); }
+            catch (err) { console.error(err); showToast('Lỗi khi xoá danh sách.'); }
         };
-
         window.handleClearPairs = async function() {
             if (luckyPairs.length === 0) return;
-            try {
-                if (useFirebase && db) {
-                    await Promise.all(luckyPairs.map(pair => deleteDoc(doc(db, 'lucky_pairs', pair.id))));
-                } else {
-                    luckyPairs = [];
-                    writeStore({ localLuckyPairs: [] });
-                    renderLuckyUI();
-                }
-                showToast('Đã xoá lịch sử cặp.');
-            } catch (err) {
-                console.error(err);
-                showToast('Lỗi khi xoá lịch sử.');
-            }
+            try { if (useFirebase && db) await Promise.all(luckyPairs.map(pair => deleteDoc(doc(db, 'lucky_pairs', pair.id)))); else { luckyPairs = []; writeStore({ localLuckyPairs: [] }); renderLuckyUI(); } showToast('Đã xoá lịch sử cặp.'); }
+            catch (err) { console.error(err); showToast('Lỗi khi xoá lịch sử.'); }
         };
-
         window.handleSpinPair = async function() {
             if (isSpinning) return;
-            if (luckyParticipants.length < 2) {
-                showToast('Cần ít nhất 2 người trong danh sách chờ để quay bắt cặp.');
-                return;
-            }
-            isSpinning = true;
-            const btn = document.getElementById('btn-spin-pair');
-            btn.disabled = true;
-
-            const numA = document.getElementById('spin-num-a');
-            const nameA = document.getElementById('spin-name-a');
-            const numB = document.getElementById('spin-num-b');
-            const nameB = document.getElementById('spin-name-b');
-
+            if (luckyParticipants.length < 2) { showToast('Cần ít nhất 2 người trong danh sách chờ để quay bắt cặp.'); return; }
+            isSpinning = true; const btn = document.getElementById('btn-spin-pair'); btn.disabled = true;
+            const numA = document.getElementById('spin-num-a'), nameA = document.getElementById('spin-name-a'), numB = document.getElementById('spin-num-b'), nameB = document.getElementById('spin-name-b');
             let ticks = 0;
             const timer = setInterval(() => {
-                const pool = luckyParticipants;
-                const r1 = pool[Math.floor(Math.random() * pool.length)];
-                const r2 = pool[Math.floor(Math.random() * pool.length)];
-                if (r1 && r2) {
-                    numA.textContent = String(r1.number).padStart(2, '0');
-                    nameA.textContent = r1.name;
-                    numB.textContent = String(r2.number).padStart(2, '0');
-                    nameB.textContent = r2.name;
-                }
-                ticks++;
-                if (ticks >= 16) {
-                    clearInterval(timer);
-                    finalizeSpin();
-                }
+                const pool = luckyParticipants, r1 = pool[Math.floor(Math.random() * pool.length)], r2 = pool[Math.floor(Math.random() * pool.length)];
+                if (r1 && r2) { numA.textContent = String(r1.number).padStart(2, '0'); nameA.textContent = r1.name; numB.textContent = String(r2.number).padStart(2, '0'); nameB.textContent = r2.name; }
+                if (++ticks >= 16) { clearInterval(timer); finalizeSpin(); }
             }, 90);
-
             async function finalizeSpin() {
                 try {
-                    const shuffled = [...luckyParticipants].sort(() => Math.random() - 0.5);
-                    const pA = shuffled[0];
-                    const pB = shuffled[1];
-                    numA.textContent = String(pA.number).padStart(2, '0');
-                    nameA.textContent = pA.name;
-                    numB.textContent = String(pB.number).padStart(2, '0');
-                    nameB.textContent = pB.name;
-
+                    const shuffled = [...luckyParticipants].sort(() => Math.random() - 0.5), pA = shuffled[0], pB = shuffled[1];
+                    numA.textContent = String(pA.number).padStart(2, '0'); nameA.textContent = pA.name; numB.textContent = String(pB.number).padStart(2, '0'); nameB.textContent = pB.name;
                     const pairId = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-                    const pairDoc = {
-                        id: pairId,
-                        a: { id: pA.id, name: pA.name, number: pA.number },
-                        b: { id: pB.id, name: pB.name, number: pB.number },
-                        createdAt: Date.now()
-                    };
-
-                    if (useFirebase && db) {
-                        await setDoc(doc(db, 'lucky_pairs', pairId), pairDoc);
-                        await deleteDoc(doc(db, 'lucky_pool', pA.id));
-                        await deleteDoc(doc(db, 'lucky_pool', pB.id));
-                    } else {
-                        luckyPairs.push(pairDoc);
-                        luckyParticipants = luckyParticipants.filter(p => p.id !== pA.id && p.id !== pB.id);
-                        writeStore({ localLuckyPairs: luckyPairs, localLuckyPool: luckyParticipants });
-                        renderLuckyUI();
-                    }
-                    playChimeSound();
-                    showToast(`Đã ghép: #${String(pA.number).padStart(2, '0')} ${pA.name} với #${String(pB.number).padStart(2, '0')} ${pB.name}`);
-                } catch (err) {
-                    console.error(err);
-                    showToast('Có lỗi khi lưu cặp đôi.');
-                } finally {
-                    isSpinning = false;
-                    btn.disabled = false;
-                }
+                    const pairDoc = { id: pairId, a: { id: pA.id, name: pA.name, number: pA.number }, b: { id: pB.id, name: pB.name, number: pB.number }, createdAt: Date.now() };
+                    if (useFirebase && db) { await setDoc(doc(db, 'lucky_pairs', pairId), pairDoc); await deleteDoc(doc(db, 'lucky_pool', pA.id)); await deleteDoc(doc(db, 'lucky_pool', pB.id)); }
+                    else { luckyPairs.push(pairDoc); luckyParticipants = luckyParticipants.filter(p => p.id !== pA.id && p.id !== pB.id); writeStore({ localLuckyPairs: luckyPairs, localLuckyPool: luckyParticipants }); renderLuckyUI(); }
+                    playChimeSound(); showToast(`Đã ghép: #${String(pA.number).padStart(2, '0')} ${pA.name} với #${String(pB.number).padStart(2, '0')} ${pB.name}`);
+                } catch (err) { console.error(err); showToast('Có lỗi khi lưu cặp đôi.'); } finally { isSpinning = false; btn.disabled = false; }
             }
         };
 
-        /* ... existing code ... */
+        window.copyShareLink = function() {
+            const url = window.location.href, input = document.createElement('input');
+            input.value = url; input.style.position = 'fixed'; input.style.opacity = '0'; document.body.appendChild(input); input.focus(); input.select();
+            try { if (document.execCommand('copy')) showToast('Đã sao chép liên kết chia sẻ!'); else throw new Error('failed'); }
+            catch { if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => showToast('Đã sao chép liên kết chia sẻ!')).catch(() => showToast('Không thể sao chép liên kết.')); else showToast('Không thể sao chép liên kết.'); }
+            document.body.removeChild(input);
+        };
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); t.classList.add('toast-show');
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('toast-show'); }, 2600);
+        }
+        function escapeHtml(str) { const div = document.createElement('div'); div.textContent = str; return div.innerHTML; }
+
+        function initSnow() {
+            const canvas = document.getElementById('snow-canvas'), ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth, h = canvas.height = window.innerHeight;
+            window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+            const flakes = Array.from({ length: 85 }, () => { const layer = Math.random(); return { x: Math.random() * w, y: Math.random() * h, r: layer * 2.4 + 0.8, s: layer * 1.1 + 0.4, drift: (Math.random() - 0.5) * 0.55 }; });
+            (function draw() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--snow-color').trim() || 'rgba(255,255,255,0.85)';
+                ctx.shadowColor = 'rgba(90,120,170,0.55)'; ctx.shadowBlur = 3; ctx.beginPath();
+                for (const f of flakes) { ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); }
+                ctx.fill();
+                for (const f of flakes) { f.y += f.s; f.x += f.drift + Math.sin(f.y * 0.012) * 0.28; if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; } if (f.x > w + 5) f.x = -5; if (f.x < -5) f.x = w + 5; }
+                requestAnimationFrame(draw);
+            })();
+        }
+
+        function getOrCreateDeviceId() {
+            const saved = readStore(); if (saved.deviceId) return saved.deviceId;
+            const id = 'u-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+            writeStore({ deviceId: id }); return id;
+        }
+        function saveMyNotes(mutator) {
+            const p = writeChain.then(async () => {
+                const next = mutator([...myNotes]);
+                if (useFirebase && db) { await setDoc(doc(db, 'wishes', myId), { notes: next }); myNotes = next; }
+                else { myNotes = next; writeStore({ localNotes: next }); ornaments = next.map(n => ({ ...n, ownerId: myId })); ornaments.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); renderOrnaments(); }
+            });
+            writeChain = p.catch((e) => { console.error(e); }); return p;
+        }
         function enableLocalFallback() {
-            /* ... existing code ... */
-            ornaments.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            db = null; useFirebase = false; myId = getOrCreateDeviceId(); canWrite = true; canEditTitle = true;
+            document.getElementById('btn-edit-title').classList.remove('hidden');
+            const saved = readStore(); if (saved.title) { treeTitle = saved.title; renderTreeTitle(); }
+            myNotes = Array.isArray(saved.localNotes) ? saved.localNotes : [];
+            ornaments = myNotes.map(n => ({ ...n, ownerId: myId })); ornaments.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
             luckyParticipants = Array.isArray(saved.localLuckyPool) ? saved.localLuckyPool : [];
             luckyPairs = Array.isArray(saved.localLuckyPairs) ? saved.localLuckyPairs : [];
-            renderOrnaments();
-            renderLuckyUI();
+            renderOrnaments(); renderLuckyUI();
         }
-        /* ... existing code ... */
-                onSnapshot(collection(db, 'lucky_pool'), (snap) => {
-                    luckyParticipants = snap.docs.map(d => ({ ...d.data(), id: d.id }));
-                    renderLuckyUI();
-                }, () => {});
-
-                onSnapshot(collection(db, 'lucky_pairs'), (snap) => {
-                    luckyPairs = snap.docs.map(d => ({ ...d.data(), id: d.id }));
-                    renderLuckyUI();
-                }, () => {});
-
-                onSnapshot(doc(db, 'settings', 'main'), (sn) => {
-                    if (sn.exists() && sn.data().title) {
-                        treeTitle = sn.data().title;
-                        renderTreeTitle();
-                    }
-                }, () => {});
-            } catch (e) {
-                console.error(e);
-                enableLocalFallback();
-            }
+        async function initShared() {
+            if (!isFirebaseConfigured) { enableLocalFallback(); return; }
+            try {
+                const app = initializeApp(FIREBASE_CONFIG); db = getFirestore(app); useFirebase = true; myId = getOrCreateDeviceId(); canWrite = true; canEditTitle = true;
+                document.getElementById('btn-edit-title').classList.remove('hidden');
+                onSnapshot(collection(db, 'wishes'), (snap) => {
+                    const all = []; myNotes = [];
+                    snap.docs.forEach(d => { const data = d.data(); const notes = data && Array.isArray(data.notes) ? data.notes : []; notes.forEach(n => { if (n && n.id) all.push({ ...n, ownerId: d.id }); }); if (d.id === myId) myNotes = notes; });
+                    all.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); ornaments = all; renderOrnaments();
+                }, () => { enableLocalFallback(); });
+                onSnapshot(collection(db, 'lucky_pool'), (snap) => { luckyParticipants = snap.docs.map(d => ({ ...d.data(), id: d.id })); renderLuckyUI(); }, () => {});
+                onSnapshot(collection(db, 'lucky_pairs'), (snap) => { luckyPairs = snap.docs.map(d => ({ ...d.data(), id: d.id })); renderLuckyUI(); }, () => {});
+                onSnapshot(doc(db, 'settings', 'main'), (sn) => { if (sn.exists() && sn.data().title) { treeTitle = sn.data().title; renderTreeTitle(); } }, () => {});
+            } catch (e) { console.error(e); enableLocalFallback(); }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            buildScene();
-            const saved = readStore();
-            renderTreeTitle();
-            applyMode(saved.mode || 'dark', false);
-            applyTheme(saved.theme || 'aurora', false);
-            initSnow();
-            renderOrnamentPicker();
-            renderTrackList();
-            renderOrnaments();
-            renderLuckyUI();
-            initShared();
+            buildScene(); const saved = readStore(); renderTreeTitle();
+            applyMode(saved.mode || 'dark', false); applyTheme(saved.theme || 'aurora', false);
+            initSnow(); renderOrnamentPicker(); renderTrackList(); renderOrnaments(); renderLuckyUI(); initShared();
         });
     </script>
 </body>
